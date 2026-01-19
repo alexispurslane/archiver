@@ -1,613 +1,229 @@
- **URL Archiver System - Technical Specification Report**
+# Archiver System Specification
 
----
+## System Overview
 
-## 1. Project Overview
+The archiver implements a four-tier concurrent web crawling system built on Go channel-based coordination and the Rod browser automation library.
 
-A self-hosted web application for archiving URLs with optional recursive crawling, built in Go with HTMX frontend. Uses Playwright to render modern web pages (SPAs, JavaScript-heavy sites) and stores archives as static files with rewritten relative paths for offline viewing.
+**Note on terminology:** "Job Manager" refers to the per-job coordinator (Tier 2). The global database writer (Tier 4) is called "Database Manager" to distinguish it from per-job managers.
 
-**Core Features:**
-- Queue-based asynchronous archiving system
-- Configurable concurrent worker pool
-- Recursive crawling with domain/subdomain/subdirectory filtering
-- Per-job file type filtering (HTML, PDF, CSS, images, JS)
-- Reader mode support (stores both versions)
-- Authentication + IP whitelisting
-- Persistent SQLite-backed job queue with progress tracking
-- Responsive HTMX+semantic HTML+PicoCSS UI
+### Tier 1: HTTP Frontend & User Interface
 
----
+#### HTTP Request Handling
+- Handles all HTTP requests job submission, status queries, and archive browsing (whether it's the user requesting a page, or HTMX requesting a dynamic update)
+- Renders views using Go templates + semantic classless HTML5 + HTMX for dynamic updates + PicoCSS for styling
+- Uses HATEOAS responding with pure HTML, in the classic HTMX style, for all endpoints --- no JSON!
 
-## 2. Technology Stack
+#### Job Submission
+- Validates `StartURL` format before accepting jobs and pings the URL to make sure it's reachable
+- Builds a `Job` in memory for the user's request based on the submitted form
+- Publishes the job to `newJobs chan Job` (defers persistence to Tier 4)
+- Non-blocking: redirects immediately after job submission
 
-**Backend:**
-- **Go 1.26**: Primary language (concurrent workers, channel architecture)
-- **Chi Router**: Lightweight HTTP routing
-- **modernc.org/sqlite**: Pure Go SQLite driver (no CGO, single binary)
-- **playwright-go**: Headless browser automation
+#### Database Queries
+- Queries database for UI rendering (job lists, status pages, search)
 
-**Frontend:**
-- **Go HTML Templates**: Server-side rendering
-- **HTMX**: Dynamic UI updates without SPA complexity
-- **PicoCSS**: Classless CSS framework (responsive, semantic HTML)
-- **Server-Sent Events**: Live progress updates (fallback to polling)
+#### File Serving
+- Serves archived HTML files directly from filesystem
 
-**Storage:**
-- **SQLite**: Job queue, metadata, configuration
-- **Filesystem**: Archived content (static HTML/resources)
+### Tier 2: Job Manager (Per-Job)
 
----
+#### Job Lifecycle & Coordination
+- One goroutine per crawl job (new job or resumed from crash)
+- Publishes a job update that marks the job as going from pending to processing as soon as it's started
+- Manages per-job state: `urlQueue` (`chan`, buffered BFS frontier), `visited` URLs (`sync.Map`)
+- Coordinates crawl depth tracking and enforces depth limits
+- Launches fetch crawlers for each URL and aggregates results
 
-## 3. System Architecture
+#### Communication & State Management
+- Receives new URLs via `urlQueue` channel from fetch crawlers (tier 3)
+- Computes depth for discovered URLs and adds to queue if within limits
+- Tracks visited URLs to prevent duplicate processing
+- Publishes minimal metadata (no content blobs) to `jobUpdates`
 
-### 3.1 Component Diagram
+#### Database & Concurrency
+- **No database access** - publishes all state changes to Tier 4 via `jobUpdates` channel
+- All persistence deferred to Database Manager for consistency
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                        Web Interface                         │
-│  (Go Templates + HTMX + PicoCSS)                           │
-└──────────────────────┬──────────────────────────────────────┘
-                       │
-┌──────────────────────▼──────────────────────────────────────┐
-│                    HTTP Server                               │
-│  • Auth Middleware (Basic Auth + IP Whitelist)            │
-│  • Queue Handler (POST /queue)                            │
-│  • Status Handler (GET /jobs)                             │
-│  • Settings Handler (POST /settings)                      │
-│  • Archive Viewer (Static file server)                    │
-└──────────────────────┬──────────────────────────────────────┘
-                       │
-┌──────────────────────▼──────────────────────────────────────┐
-│                  Job Manager Goroutine                      │
-│  • newJobs chan (UI → Manager)                            │
-│  • jobUpdates chan (Workers → Manager)                    │
-│  • jobOutput chan (Manager → Workers)                     │
-│  • DB seeding on startup                                  │
-│  • Serializes all writes to SQLite                        │
-└──────────────────────┬──────────────────────────────────────┘
-                       │
-        ┌──────────────┼──────────────┐
-        │              │              │
-┌───────▼──────┐ ┌───▼──────┐ ┌────▼──────┐
-│ Worker 1     │ │ Worker 2 │ │ Worker N  │
-│              │ │          │ │           │
-│ Playwright   │ │Browser   │ │Browser    │
-│ Browser      │ │Instance  │ │Instance   │
-│ Instance     │ │          │ │           │
-└───────┬──────┘ └───┬──────┘ └────┬──────┘
-        │            │             │
-        └────────────┴─────────────┘
-                       │
-┌──────────────────────▼──────────────────────────────────────────────────────────┐
-│                   Archive Storage                                                │
-│  data/archives/{domain}_YYYYMMDD_HHMMSS/                                         │
-│  • index.html (rewritten relative paths)                                         │
-│  • other-files.html (rewritten relative paths)                                   │
-│  • subdomain/... (recursively has this same structure, rewritten relative paths) │
-│  • resources/ (CSS, JS, images)                                                  │
-│  • reader_mode/ (optional reader version)                                        │
-└──────────────────────────────────────────────────────────────────────────────────┘
+### Tier 3: Fetch Crawlers
 
-┌─────────────────────────────────────────────────────────────┐
-│       SQLite DB                data/archiver.db             │
-│                                                             │
-│  jobs table:         │  settings table:                     │
-│  • id, url, status   │  • max_workers                       │
-│  • crawl_options     │  • other runtime settings            │
-│  • progress_pct      │                                      │
-│  • created_at        │                                      │
-└──────────────────────┴──────────────────────────────────────┘
-```
+#### Fetch & Archive Operations
+- One goroutine per URL fetch operation (true parallelism)
+- **Filesystem-first**: checks `{data_dir}/archives/{job_id}/{sanitized_url}.html` before network fetch
+- If archive exists: reads content from disk, extracts links (no network request)
+- If no archive: fetches via Rod, writes directly to disk, then extracts links
+- Acquires Rod pages from global shared pool (`MaxRodPagePool` concurrent pages)
+- **Independent file I/O**: each fetcher writes directly to disk (concurrent, no bottleneck)
 
-### 3.2 Channel Communication Flow
+#### Link Discovery & Filtering
+- Extracts all links from page content (archived or freshly fetched)
+- Filters links by domain (per `ArchiveOptions.DomainFilter`) before returning
+- Filters by file extension (per `ArchiveOptions.FileTypes`) to respect user preferences
+- Returns `CrawlResult` with discovered URLs (no content) to Tier 2
 
-**Channel Types:**
-```go
-// Job submission from UI
-newJobs chan Job
+#### Error Isolation & Resource Management
+- Isolated error handling: fetch failures don't crash job manager or other fetches
+- Always releases Rod page back to pool via `defer pagePool.Put(page)`
+- **No database access** - pure fetch/archive operation
 
-// Job distribution to workers
-jobOutput chan Job
+### Tier 4: Database Manager (Global Coordinator)
 
-// Multi-sender (workers) → single receiver (manager)
-jobUpdates chan JobUpdate
+#### Job Lifecycle Management
+- Single goroutine that manages entire job lifecycle and persistence
+- Select:
+  - **Consumes from `newJobs chan Job`** - receives new jobs from Tier 1
+  - **Consumes from `jobUpdates chan JobUpdate`** - receives crawl updates from Tier 2
 
-// Type definitions
-type Job struct {
-    ID              int
-    URL             string
-    Status          string // pending, processing, done, failed
-    ProgressPct     int
-    Options         ArchiveOptions
-    CreatedAt       time.Time
-    StartedAt       *time.Time
-    CompletedAt     *time.Time
-    Error           string
-}
+#### Database Operations (sole writer)
+- **Creates jobs**: INSERTs new job records (state: pending)
+- **Updates state**: persists progress counters, URL statuses, and completion signals
+- **Handles resumption**: on startup only, queries DB for `JobStateProcessing` jobs and spawns managers; runtime errors are shown in UI and require manual restart (idempotency guarantees allow safe retries)
+- Enforces idempotency via unique constraints (composite index on job_id + url)
 
-type ArchiveOptions struct {
-    CrawlDepth        int      // 0=single page, 1+=recursive
-    DomainFilter      string   // same_domain, same_domain_subdomain, same_domain_subdomain_subdir
-    FileTypes         []string // "html", "pdf", "css", "images", "js"
-    ReaderMode        bool     // store both versions
-}
+#### Spawning & Coordination
+- **Spawns job managers**: launches `go runJobManager(job)` after successful DB insert or resumption
+- **Sole database writer** - enforces consistency via single-writer pattern, no concurrent DB writes
+- Channels all persistence through this single goroutine for predictable behavior
 
-type JobUpdate struct {
-    JobID        int
-    Status       string // processing, done, failed
-    ProgressPct  int    // 0-100
-    CurrentFile  string // filename being processed
-    Error        string
-}
-```
+## Database Update Responsibilities by Tier
 
-**Channel Buffer Sizes:**
-- `newJobs`: 100 (UI submissions)
-- `jobOutput`: Number of workers × 2 (prevents blocking)
-- `jobUpdates`: 1000 (workers send frequent updates)
+## Single Source of Truth & Database Access Pattern
 
----
+**Authority Hierarchy:**
+- **Database is source of truth** for job state, progress, and URL status
+- **Filesystem is source of truth** for archived content (HTML files)
+- **In-memory channels/sync.Map** are transient coordination mechanisms only
 
-## 4. Database Schema
+**Database Access Pattern:**
+- Each tier's database responsibilities are documented in their descriptions above
+- For detailed breakdown of CREATE/READ/UPDATE operations, see "Database Operations by Tier" below
 
-```sql
--- Jobs table (primary queue and archive history)
-CREATE TABLE jobs (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    url TEXT NOT NULL,
-    status TEXT NOT NULL CHECK(status IN ('pending', 'processing', 'done', 'failed')),
-    progress_pct INTEGER DEFAULT 0,
-    crawl_depth INTEGER NOT NULL,
-    domain_filter TEXT NOT NULL,
-    file_types TEXT NOT NULL, -- JSON array
-    reader_mode BOOLEAN DEFAULT FALSE,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    started_at TIMESTAMP,
-    completed_at TIMESTAMP,
-    error TEXT,
-    archive_path TEXT -- filesystem path to archive directory
-);
-
--- Settings table (runtime configuration)
-CREATE TABLE settings (
-    key TEXT PRIMARY KEY,
-    value TEXT NOT NULL
-);
-
--- Indexes
-CREATE INDEX idx_jobs_status ON jobs(status);
-CREATE INDEX idx_jobs_created ON jobs(created_at DESC);
-
--- Initial settings
-INSERT INTO settings (key, value) VALUES ('max_workers', '3');
-```
-
----
-
-## 5. Configuration Structure
-
-**config.json** (loaded at startup):
-```json
-{
-    "server": {
-        "host": "0.0.0.0",
-        "port": 8080,
-        "auth": {
-            "username": "admin",
-            "password": "bcrypt_hash",
-            "session_secret": "random_32_byte_string"
-        },
-        "ip_whitelist_enabled": true,
-        "ip_whitelist": ["127.0.0.1", "192.168.1.0/24"]
-    },
-    "storage": {
-        "data_dir": "./data",
-        "db_path": "./data/archiver.db"
-    },
-    "archiver": {
-        "default_max_workers": 3,
-        "default_file_types": ["html", "css", "images", "js", "pdf"],
-        "user_agent": "ArchiverBot/1.0 (+https://yourdomain.com)"
-    }
-}
-```
-
-**Runtime Settings** (in SQLite, user-configurable via UI):
-- `max_workers`: Current worker pool size
-
----
-
-## 6. Worker Pool Architecture
-
-### 6.1 Job Manager Goroutine
-
-**Responsibilities:**
-1. **Startup**: Query DB for `pending` jobs, add to `jobOutput` channel
-2. **New Jobs**: Listen on `newJobs` channel from UI, insert to DB, add to output channel
-3. **Updates**: Listen on `jobUpdates` channel from workers, update DB
-4. **Coordination**: Ensure only one goroutine writes to DB (prevents contention)
-
-**Pseudocode:**
-```go
-func jobManager() {
-    // Seed queue from DB on startup
-    pendingJobs := queryPendingJobs()
-    for _, job := range pendingJobs {
-        jobOutput <- job
-    }
-    
-    for {
-        select {
-        case job := <-newJobs:
-            // Insert to DB
-            jobID := insertJob(job)
-            job.ID = jobID
-            // Add to worker queue
-            jobOutput <- job
-            
-        case update := <-jobUpdates:
-            // Update job in DB
-            updateJobInDB(update)
-            
-        case <-shutdown:
-            return
-        }
-    }
-}
-```
-
-### 6.2 Worker Goroutines
-
-**Responsibilities:**
-- Pull jobs from `jobOutput` channel
-- Maintain persistent Playwright browser instance
-- Archive content according to options
-- Send progress updates via `jobUpdates` channel
-- Perform URL rewriting for relative paths
-
-**Worker Lifecycle:**
-1. `go worker(id)` started for each worker in pool
-2. Initialize browser: `browser := playwright.Launch()`
-3. Loop:
-   - `job := <-jobOutput`
-   - Mark job as "processing"
-   - Archive job
-   - Mark as "done" or "failed"
-
-### 6.3 Worker Pool Sizing
-
-**Default**: 3 workers  
-**Configurable**: Runtime via UI (updates `settings` table, sends signal to manager)
-
-**Scaling Strategy:**
-- Decrease: Don't start new jobs, wait for current jobs to complete, kill workers
-- Increase: Start new `go worker()` goroutines
-
----
-
-## 7. Core Archiver Algorithm
-
-### 7.1 URL Filtering
+## Core Types
 
 ```go
+type JobState int
+
+const (
+    JobStatePending JobState = iota
+    JobStateProcessing
+    JobStateDone
+    JobStateFailed
+)
+
 type DomainFilter int
 
 const (
-    FilterSameDomain DomainFilter = iota
-    FilterSameDomainSubdomain
-    FilterSameDomainSubdomainSubdir
+    FilterSameDomain DomainFilter = iota // Only follow links on exactly the same domain
+    FilterSameDomainSubdomain // Follow links on the same domain and its subdomains
+    FilterSameDomainSubdomainSubdir // Follow links on the same domain/subdomain and within the same subdirectory path
 )
 
-func shouldArchive(url, jobURL string, filter DomainFilter) bool {
-    switch filter {
-    case FilterSameDomain:
-        return getDomain(url) == getDomain(jobURL)
-    case FilterSameDomainSubdomain:
-        return getBaseDomain(url) == getBaseDomain(jobURL)
-    case FilterSameDomainSubdomainSubdir:
-        return strings.HasPrefix(url, getDirectory(jobURL))
-    }
-    return false
+type ArchiveOptions struct {
+    CrawlDepth   int
+    DomainFilter DomainFilter
+    FileTypes    []string
+    ReaderMode   bool
+}
+
+type Job struct {
+    ID           string
+    StartURL     *url.URL
+    MaxDepth     int
+    State        JobState
+    Progress     JobProgress
+    Options      ArchiveOptions
+    CreatedAt    time.Time
+    UpdatedAt    time.Time
+}
+
+type JobProgress struct {
+    TotalURLs    int
+    ProcessedURLs int
+    FailedURLs   int
+}
+
+type URLFailure struct {
+    JobID        string
+    URL          *url.URL
+    ErrorMessage string
+}
+
+type JobUpdate struct {
+    JobID        string
+    URL          *url.URL
+    ProgressUpdate *JobProgress // Nil if not updating progress
+    Failure        *URLFailure  // Nil if URL succeeded (do not log to failure table if nil)
+    DiscoveredURLs int          // Count of URLs found during this fetch (not full list to reduce channel memory pressure)
+}
+
+type CrawlResult struct {
+    Links        []*url.URL
+    Error        error
 }
 ```
 
-### 7.2 Recursive Crawling Algorithm
-
-
-
-### 7.3 File Type Filtering
-
-### 7.4 URL Rewriting for Relative Paths
-
-**Goal**: Make archived HTML work when opened directly from filesystem
-
----
-
-## 8. Archive Storage Structure
-
-```
-data/
-├── archiver.db
-└── archives/
-    └── example.com_20240117_143022/
-        ├── index.html              # Main page (rewritten URLs)
-        ├── index_reader.html       # Reader mode version (if enabled)
-        ├── resources/
-        │   ├── css/
-        │   │   └── styles.css
-        │   ├── js/
-        │   │   └── app.js
-        │   └── images/
-        │       └── logo.png
-        └── about/
-            └── index.html          # Subdirectory page
-```
-
-**Archive Directory Naming:**
-- `{domain}_{timestamp}`
-- Timestamp: `YYYYMMDD_HHMMSS` (24-hour format)
-- Sanitized domain (replace `.` with `_`, strip special chars)
-
----
-
-## 9. UI/UX Design
-
-### 9.1 Page Structure
-
-**Navigation:**
-- `/` - Dashboard (queue new URL, view active jobs)
-- `/jobs` - Job list (all jobs, with optional filters)
-- `/archive/{id}` - View archived content
-- `/settings` - Configure worker pool, server settings
-
-## 10. Security Model
-
-### 10.1 Authentication
-
-1. Basic Auth + Sessions.
-2. **Session Management:**
-   - Store session tokens in SQLite (simple KV table)
-   - 24-hour session lifetime
-   - HTTP-only cookies
-
-### 10.2 IP Whitelisting
-
-- IP whitelisting can be turned on or off.
-  - If off, then all IPs are allowed
-  - If on, then only the whitelisted IPs are allowed
-
----
-
-## 11. HTMX/HATEOAS Endpoints
-
-Since we're using HTMX with HATEOAS principles, endpoints primarily return HTML with appropriate HTMX attributes, not raw JSON.
-
-### 11.1 Full Page Endpoints (Return Complete HTML)
-
-**GET /**
-- Dashboard page with queue form and active jobs
-- Returns: Full HTML page
-
-**GET /jobs**
-- Job list page (all jobs with filters/sorting)
-- Returns: Full HTML page
-
-**GET /settings**
-- Settings page (worker pool, server config)
-- Returns: Full HTML page
-
-**GET /archive/{id}**  
-- Archive content viewer with file browser
-- Returns: Full HTML page
-
-### 11.2 HTMX Fragment Endpoints (Return HTML Fragments)
-
-**GET /htmx/jobs**
-- Query params: `?status=pending,processing` (filter by status)
-- Returns: `<tbody>` HTML fragment with job rows for HTMX swap
-- HTMX Usage: `hx-get="/htmx/jobs" hx-trigger="every 2s" hx-target="#job-tbody"`
-
-**GET /htmx/jobs/{id}**
-- Returns: Single `<tr>` HTML row for one job (for targeted updates)
-- HTMX Usage: `hx-get="/htmx/jobs/123" hx-trigger="load"`
-
-**POST /htmx/queue**
-- Form data: `url`, `crawl_depth`, `domain_filter`, `file_types[]`, `reader_mode`
-- On success: Returns `<tr>` HTML of new job (appends to table)
-- On error: Returns `<div class="error">...</div>` with validation errors
-- HTMX Usage: `hx-post="/htmx/queue" hx-target="#job-tbody" hx-swap="afterbegin"`
-
-**GET /htmx/queue-form**
-- Returns: HTML fragment of queue form (for refreshing after errors)
-- Used when form submission fails to re-render form with error states
-
-**GET /htmx/settings-form**
-- Returns: HTML fragment of settings form
-- Used for live updates of worker count display
-
-**POST /htmx/settings**
-- Form data: Settings key-value pairs (e.g., `max_workers=5`)
-- On success: Returns `<div class="success">Settings updated</div>` and updated settings display
-- On error: Returns `<div class="error">...</div>` with validation errors
-- HTMX Usage: `hx-post="/htmx/settings" hx-target="#settings-status" hx-swap="outerHTML"`
-
-**GET /htmx/archive-browser/{id}/{path...}**
-- Returns: HTML fragment of file/directory listing for archive browser
-- HTMX Usage: `hx-get` for navigating archive structure without page reload
-
-### 11.3 Server-Sent Events (Live Updates)
-
-**GET /events/progress**
-- Returns: `text/event-stream` with Server-Sent Events
-- Event format:
-```
-event: job_update
-data: {"job_id": 123, "status": "processing", "progress_pct": 45, "current_file": "styles.css"}
-
-event: job_complete
-data: {"job_id": 123, "status": "done", "archive_path": "example.com_20240117/"}
-```
-- HTMX Usage: `<div hx-ext="sse" sse-connect="/events/progress" sse-swap="job_update"></div>`
-
-**GET /events/worker-status**
-- Returns: SSE stream of worker pool status changes
-- Used for live updating worker count display in settings
-
-### 11.4 Static Assets
-
-**GET /static/{path...}**
-- Serves static files: CSS, JS, images
-- Example: `/static/pico.min.css`, `/static/custom.css`
-
----
-
-## 13. Error Handling & Resilience
-
-### 13.1 Job Failure Scenarios
-
-| Scenario | Handling |
-|----------|----------|
-| Playwright timeout | Mark job failed, capture error |
-| Network error (DNS, 404) | Mark specific file failed, continue with others |
-| Disk full | Graceful shutdown, mark job failed |
-| Invalid URL | Reject on submission, show validation error |
-
-### 13.2 Worker Recovery
+## Configuration Constants
 
 ```go
-func worker(id int) {
-    defer func() {
-        if r := recover(); r != nil {
-            log.Errorf("Worker %d panic: %v", id, r)
-            // Restart worker after delay
-            time.Sleep(5 * time.Second)
-            go worker(id)
-        }
-    }()
-    
-    // Normal worker logic
-}
+MaxURLQueueSize   = 1000  // Per-job URL queue buffer
+MaxRodPagePool    = 3     // Global concurrent browser pages
+MaxDBUpdates      = 1000  // Global jobUpdates channel buffer
+MaxURLLength      = 2048  // URL validation limit
 ```
 
-### 13.3 Browser Crash Recovery
+## State Machine
 
-```go
-func (w *Worker) ensureBrowser() {
-    if w.browser == nil || w.browser.IsConnected() == false {
-        log.Warn("Browser disconnected, restarting...")
-        w.browser = w.launchBrowser()
-    }
-}
-```
+**Job States:**
+- `JobStatePending` → `JobStateProcessing` → `JobStateDone`
+- `JobStateProcessing` → `JobStateFailed` (terminal, no retry)
 
----
+**URL Processing (In-Memory Only):**
+- `pending` → `processing` → `done` (tracked via in-memory sync.Map)
+- Failures logged to URL Failure Log table for user visibility
+- Retry logic handled by job manager as needed
 
-## 14. Deployment & Operations
+## Channel Architecture
 
-### 14.1 Directory Structure
+**Global Channels (initialized at main):**
+- `newJobs chan Job` - Tier 1 publishes new jobs here; Database Manager subscribes
+- `jobUpdates chan JobUpdate` - Tier 2 publishes crawl updates here; Database Manager subscribes
 
-```
-archiver/
-├── cmd/server/main.go
-├── internal/
-│   ├── server/          # HTTP handlers, middleware
-│   ├── archiver/        # Playwright crawling, URL rewriting
-│   ├── queue/           # Job manager, workers
-│   ├── storage/         # Filesystem operations
-│   ├── db/              # SQLite queries, migrations
-│   ├── config/          # Config loading
-│   └── models/          # Types (Job, ArchiveOptions, etc.)
-├── web/
-│   ├── templates/       # Go HTML templates
-│   └── static/          # PicoCSS, custom CSS
-├── config.json
-├── .env (optional)
-├── go.mod
-├── go.sum
-└── README.md
-```
+**Per-Job Channels (created by job manager):**
+- `urlQueue chan *url.URL` - BFS crawl frontier, limits in-flight URLs
 
-### 14.2 Configuration Management
+## Resource Management
 
-**Environment Variables (optional, override config.json):**
-```bash
-ARCHIVER_PORT=8080
-ARCHIVER_AUTH_USERNAME=admin
-ARCHIVER_AUTH_PASSWORD_HASH=$2a$10$...
-ARCHIVER_DATA_DIR=/var/lib/archiver
-ARCHIVER_IP_WHITELIST=127.0.0.1,192.168.1.0/24
-```
+**Global Resources:**
+- `*rod.Browser` - Single browser instance
+- `*rod.PagePool` - Shared across all jobs (`MaxRodPagePool` pages)
 
-**Config Loading Priority:**
-1. CLI flags (highest priority)
-2. Environment variables (override config.json)
-3. config.json
-4. Defaults (lowest priority)
+**Per-Job Resources:**
+- `sync.Map` - Thread-safe visited URL tracking (no mutexes)
+- `urlQueue` - Buffered channel for BFS coordination
 
-### 14.3 Backup Strategy
+**Acquisition Pattern:**
+- Fetch crawlers: `page := pagePool.Get(ctx)` (blocks if pool exhausted)
+- Always released via `defer pagePool.Put(page)`
 
-**Critical Data:**
-- SQLite DB: `data/archiver.db`
-- Archives: `data/archives/`
+## Concurrency Guarantees
 
-**Recommended:**
-```bash
-# Cron job
-0 2 * * * /usr/bin/sqlite3 /var/lib/archiver/data/archiver.db ".backup /backup/archiver_$(date +%Y%m%d).db"
+- **No mutexes:** All synchronization via channels and `sync.Map`
+- **Error isolation:** Per-URL fetch failures don't crash spider or job
+- **Natural backpressure:** `urlQueue` depth + Rod page pool limits concurrent work
+- **Graceful shutdown:** Spiders drain `urlQueue` before exiting; in-flight fetches complete
 
-# Or: Use Litestream for continuous replication
-```
+## Database Persistence
 
----
+**Job Table:**
+- `id`, `start_url`, `max_depth`, `state`, `created_at`, `updated_at`
+- `options` (JSON blob for ArchiveOptions)
+- `progress_total`, `progress_processed`, `progress_failed`
 
-## 15. Development Guidelines
+**URL Failure Log Table:**
+- `job_id`, `url`, `error_message`
+- Simple append-only log of URLs that failed to archive
+- Enables users to see what they were unable to archive
+- No idempotency constraints (failures can be logged multiple times safely)
 
-### 15.1 Code Style
-
-- **Go**: Follow `gofmt`, `golint`, `go vet`
-- **Templates**: Semantic HTML, ARIA attributes for accessibility
-- **HTMX**: Progressive enhancement, no JS dependency for basic functionality
-
-### 15.2 Testing Strategy
-
-```go
-// Unit tests
-go test ./internal/archiver/... -cover
-go test ./internal/queue/... -cover
-
-// Integration tests
-go test ./tests/integration/... 
-
-// E2E tests (Playwright for Playwright!)
-playwright test tests/e2e/
-```
-
-### 15.3 Build & Release
-
-```bash
-# Build single binary
-CGO_ENABLED=0 go build -ldflags="-s -w" -o archiver cmd/server/main.go
-
-# Cross-compile
-GOOS=linux GOARCH=amd64 go build -o archiver-linux-amd64 cmd/server/main.go
-GOOS=darwin GOARCH=amd64 go build -o archiver-darwin-amd64 cmd/server/main.go
-
-# Docker (optional)
-docker build -t archiver:latest .
-```
-
----
-
-## 16. Summary of Technical Decisions
-
-| Decision     | Choice                          | Rationale                                                      |
-|--------------|---------------------------------|----------------------------------------------------------------|
-| **Language** | Go                              | Native concurrency, static binary, mature HTTP/Playwright libs |
-| **Database** | SQLite (modernc.org/sqlite)     | Single binary, no external deps, ACID, simple queries          |
-| **Frontend** | HTMX + PicoCSS                  | No build step, semantic HTML, progressive enhancement          |
-| **Queue**    | Channel-based w/ DB persistence | Best of both worlds: async workers + crash recovery            |
-| **Browser**  | Playwright (1 per worker)       | Renders SPAs, handles cookies/login, accurate snapshots        |
-| **Workers**  | Configurable runtime            | User can tune based on hardware/RAM                            |
-| **Auth**     | Basic Auth + Sessions           | Simple, no external auth providers, self-contained             |
-| **Archives** | Filesystem (domain_timestamp)   | Static file server compatible, easy to backup/view             |
-| **Progress** | Per-file updates                | Granular, accurate, users see real movement                    |
+**Archive Storage:**
+- Files stored on disk at `{data_dir}/archives/{job_id}/{sanitized_url}.html`
+- Metadata stored in job table only
