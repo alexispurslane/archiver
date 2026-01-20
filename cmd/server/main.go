@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"archiver/internal/fetcher"
+	"archiver/internal/types"
 
 	"github.com/go-rod/rod"
 )
@@ -26,7 +27,7 @@ func main() {
 	browser := rod.New().MustConnect()
 	defer browser.MustClose()
 
-	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), 60*time.Second)
 	defer cancel()
 
 	outputDir, err := os.MkdirTemp("", "archiver-*")
@@ -35,7 +36,14 @@ func main() {
 	}
 	fmt.Printf("Output directory: %s\n", outputDir)
 
-	html, links, err := fetcher.PageFetch(ctx, browser, targetURL, outputDir)
+	options := types.ArchiveOptions{
+		CrawlDepth:   0,
+		DomainFilter: types.FilterSameDomainSubdomain,
+		FileTypes:    []string{"html", "htm"},
+		ReaderMode:   false,
+	}
+
+	html, links, err := fetcher.PageFetch(ctx, browser, targetURL, outputDir, options, 0)
 	if err != nil {
 		log.Fatalf("Fetch failed: %v", err)
 	}

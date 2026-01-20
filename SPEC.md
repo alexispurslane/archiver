@@ -48,9 +48,9 @@ The archiver implements a four-tier concurrent web crawling system built on Go c
 
 #### Fetch & Archive Operations
 - One goroutine per URL fetch operation (true parallelism)
-- **Filesystem-first**: checks `{data_dir}/archives/{job_id}/{sanitized_url}.html` before network fetch
+- **Filesystem-first**: checks `{data_dir}/archiver/{domain}/{subdomain}/{path}/{file}.html` before network fetch
 - If archive exists: reads content from disk, extracts links (no network request)
-- If no archive: fetches via Rod, writes directly to disk, then extracts links
+- If no archive: fetches via Rod, writes to domain-based hierarchy (`{domain}/{subdomain}/{path}/{file}.html`)
 - Acquires Rod pages from global shared pool (`MaxRodPagePool` concurrent pages)
 - **Independent file I/O**: each fetcher writes directly to disk (concurrent, no bottleneck)
 
@@ -225,5 +225,7 @@ MaxURLLength      = 2048  // URL validation limit
 - No idempotency constraints (failures can be logged multiple times safely)
 
 **Archive Storage:**
-- Files stored on disk at `{data_dir}/archives/{job_id}/{sanitized_url}.html`
+- Files stored on disk at `{data_dir}/archiver/{domain}/{subdomain}/{path}/{file}.html`
+  - Example: `www.example.com/foo/bar.html` → `example.com/www/foo/bar.html`
+  - Example: `old.reddit.com/r/foo/comments/post` → `reddit.com/old/r/foo/comments/post.html`
 - Metadata stored in job table only

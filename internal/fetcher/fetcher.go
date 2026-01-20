@@ -12,6 +12,8 @@ import (
 	"strings"
 	"time"
 
+	"archiver/internal/types"
+
 	"github.com/go-rod/rod"
 )
 
@@ -20,7 +22,13 @@ const (
 )
 
 // PageFetch fetches a single page and returns its content along with discovered links
-func PageFetch(ctx context.Context, browser *rod.Browser, targetURL *url.URL, outputDir string) (string, []*url.URL, error) {
+func PageFetch(ctx context.Context,
+	browser *rod.Browser,
+	targetURL *url.URL,
+	outputDir string,
+	options types.ArchiveOptions,
+	currentDepth int,
+) (string, []*url.URL, error) {
 	// Store original URL for asset resolution
 	originalURL := *targetURL
 
@@ -64,21 +72,26 @@ func PageFetch(ctx context.Context, browser *rod.Browser, targetURL *url.URL, ou
 	fmt.Printf("Embedded %d scripts\n", count)
 	fmt.Printf("Total assets embedded: %d\n", assetsFetched)
 
-	// Get HTML content after modifications
-	html := page.MustElement("html").MustHTML()
-
-	// Extract all anchor hrefs
+	// Extract all anchor hrefs (before relativizing, so we return absolute URLs)
 	links, err := extractLinks(page)
 	if err != nil {
 		return "", nil, fmt.Errorf("failed to extract links: %w", err)
 	}
 
+	// Relativize links to point to archived files
+	if err := relativizeLinks(ctx, page, &originalURL, options, currentDepth); err != nil {
+		return "", nil, fmt.Errorf("failed to relativize links: %w", err)
+	}
+
+	// Get HTML content after modifications
+	html := page.MustElement("html").MustHTML()
+
 	// Close page
 	page.MustClose()
 
 	// Write HTML to file
-	sanitized := sanitizeFilename(targetURL.String())
-	outputPath := filepath.Join(outputDir, sanitized+".html")
+	archivePath := generateArchivePath(targetURL)
+	outputPath := filepath.Join(outputDir, archivePath)
 	if err := writeFile(outputPath, html); err != nil {
 		return "", nil, fmt.Errorf("failed to write output file: %w", err)
 	}
@@ -118,171 +131,335 @@ func extractLinks(page *rod.Page) ([]*url.URL, error) {
 	return links, nil
 }
 
-// embedImages finds all img elements and replaces their src with data URIs
-func embedImages(ctx context.Context, page *rod.Page, baseURL *url.URL, fetchedSoFar int) (int, error) {
-	images := page.MustElements("img[src]")
-	fmt.Printf("Found %d img elements\n", len(images))
+// embedAssets is a generic function for fetching and embedding assets concurrently
+func embedAssets(
+	ctx context.Context,
+	page *rod.Page,
+	fetchedSoFar int,
+	selector string,
+	extractURLAndIndex func(*rod.Element, int) (*url.URL, int, error),
+	applyDOMUpdate func(*rod.Element, string), // element, dataURI
+	name string, // for logging
+) (int, error) {
+	elements := page.MustElements(selector)
+	fmt.Printf("Found %d %s elements\n", len(elements), name)
+
+	type fetchResult struct {
+		index   int
+		dataURI string
+	}
+
+	results := make(chan fetchResult, MaxAssetsPerPage)
+
+	// Check if we've already hit the limit
+	if fetchedSoFar >= MaxAssetsPerPage {
+		return 0, nil
+	}
+
+	// Extract and validate URLs in main loop, launch goroutines only for valid URLs
+	processedCount := 0
+	for i := 0; i < len(elements) && fetchedSoFar+processedCount < MaxAssetsPerPage; i++ {
+		u, idx, err := extractURLAndIndex(elements[i], i)
+		if err != nil || u == nil {
+			continue
+		}
+
+		processedCount++
+		go func(elementIdx int, assetURL string) {
+			dataURI, err := fetchAsset(ctx, assetURL)
+			if err != nil {
+				return // Skip failed assets
+			}
+			results <- fetchResult{index: elementIdx, dataURI: dataURI}
+		}(idx, u.String())
+	}
+
 	fetched := 0
-	for _, img := range images {
-		if fetchedSoFar+fetched >= MaxAssetsPerPage {
-			break
-		}
-
-		src, err := img.Attribute("src")
-		if err != nil || src == nil {
-			continue
-		}
-
-		// Skip data URIs
-		if strings.HasPrefix(*src, "data:") {
-			continue
-		}
-
-		// Resolve relative URL
-		u, err := url.Parse(*src)
-		if err != nil {
-			continue
-		}
-		if !u.IsAbs() {
-			u = baseURL.ResolveReference(u)
-		}
-
-		// Skip non-HTTP protocols
-		if u.Scheme != "http" && u.Scheme != "https" {
-			continue
-		}
-
-		// Fetch and inline
-		dataURI, err := fetchAsset(ctx, u.String())
-		if err != nil {
-			continue // Skip failed assets
-		}
-
-		img.MustEval("(dataURI) => this.src = dataURI", dataURI)
+	// Receive results serially and apply DOM updates
+	for i := 0; i < processedCount; i++ {
+		result := <-results
+		applyDOMUpdate(elements[result.index], result.dataURI)
 		fetched++
 	}
+
 	return fetched, nil
+}
+
+// embedImages finds all img elements and replaces their src with data URIs
+func embedImages(ctx context.Context, page *rod.Page, baseURL *url.URL, fetchedSoFar int) (int, error) {
+	return embedAssets(
+		ctx,
+		page,
+		fetchedSoFar,
+		"img[src]",
+		func(el *rod.Element, idx int) (*url.URL, int, error) {
+			src, err := el.Attribute("src")
+			if err != nil || src == nil {
+				return nil, 0, fmt.Errorf("no src")
+			}
+
+			// Skip data URIs
+			if strings.HasPrefix(*src, "data:") {
+				return nil, 0, fmt.Errorf("data URI")
+			}
+
+			// Resolve relative URL
+			u, err := url.Parse(*src)
+			if err != nil {
+				return nil, 0, err
+			}
+			if !u.IsAbs() {
+				u = baseURL.ResolveReference(u)
+			}
+
+			// Skip non-HTTP protocols
+			if u.Scheme != "http" && u.Scheme != "https" {
+				return nil, 0, fmt.Errorf("non-HTTP protocol")
+			}
+
+			return u, idx, nil
+		},
+		func(el *rod.Element, dataURI string) {
+			el.MustEval("(dataURI) => this.src = dataURI", dataURI)
+		},
+		"img",
+	)
 }
 
 // embedCSS finds all link[rel="stylesheet"] elements and replaces their href with data URIs
 func embedCSS(ctx context.Context, page *rod.Page, baseURL *url.URL, fetchedSoFar int) (int, error) {
-	links := page.MustElements(`link[rel="stylesheet"]`)
-	fmt.Printf("Found %d link[rel=stylesheet] elements\n", len(links))
-	fetched := 0
-	for _, link := range links {
-		if fetchedSoFar+fetched >= MaxAssetsPerPage {
-			break
-		}
+	return embedAssets(
+		ctx,
+		page,
+		fetchedSoFar,
+		`link[rel="stylesheet"]`,
+		func(el *rod.Element, idx int) (*url.URL, int, error) {
+			href, err := el.Attribute("href")
+			if err != nil || href == nil {
+				return nil, 0, fmt.Errorf("no href")
+			}
 
-		href, err := link.Attribute("href")
-		if err != nil || href == nil {
-			continue
-		}
+			// Skip data URIs
+			if strings.HasPrefix(*href, "data:") {
+				return nil, 0, fmt.Errorf("data URI")
+			}
 
-		// Skip data URIs
-		if strings.HasPrefix(*href, "data:") {
-			continue
-		}
+			// Resolve relative URL
+			u, err := url.Parse(*href)
+			if err != nil {
+				return nil, 0, err
+			}
+			if !u.IsAbs() {
+				u = baseURL.ResolveReference(u)
+			}
 
-		// Resolve relative URL
-		u, err := url.Parse(*href)
-		if err != nil {
-			continue
-		}
-		if !u.IsAbs() {
-			u = baseURL.ResolveReference(u)
-		}
+			// Skip non-HTTP protocols
+			if u.Scheme != "http" && u.Scheme != "https" {
+				return nil, 0, fmt.Errorf("non-HTTP protocol")
+			}
 
-		// Skip non-HTTP protocols
-		if u.Scheme != "http" && u.Scheme != "https" {
-			continue
-		}
-
-		// Fetch and inline
-		dataURI, err := fetchAsset(ctx, u.String())
-		if err != nil {
-			continue
-		}
-
-		link.MustEval("(dataURI) => this.href = dataURI", dataURI)
-		fetched++
-	}
-	return fetched, nil
+			return u, idx, nil
+		},
+		func(el *rod.Element, dataURI string) {
+			el.MustEval("(dataURI) => this.href = dataURI", dataURI)
+		},
+		"link[rel=stylesheet]",
+	)
 }
 
 // embedScripts finds all script[src] elements and replaces their src with data URIs
 func embedScripts(ctx context.Context, page *rod.Page, baseURL *url.URL, fetchedSoFar int) (int, error) {
-	scripts := page.MustElements("script[src]")
-	fmt.Printf("Found %d script[src] elements\n", len(scripts))
-	fetched := 0
-	for _, script := range scripts {
-		if fetchedSoFar+fetched >= MaxAssetsPerPage {
-			break
-		}
+	return embedAssets(
+		ctx,
+		page,
+		fetchedSoFar,
+		"script[src]",
+		func(el *rod.Element, idx int) (*url.URL, int, error) {
+			src, err := el.Attribute("src")
+			if err != nil || src == nil {
+				return nil, 0, fmt.Errorf("no src")
+			}
 
-		src, err := script.Attribute("src")
-		if err != nil || src == nil {
-			continue
-		}
+			// Skip data URIs
+			if strings.HasPrefix(*src, "data:") {
+				return nil, 0, fmt.Errorf("data URI")
+			}
 
-		// Skip data URIs
-		if strings.HasPrefix(*src, "data:") {
-			continue
-		}
+			// Resolve relative URL
+			u, err := url.Parse(*src)
+			if err != nil {
+				return nil, 0, err
+			}
+			if !u.IsAbs() {
+				u = baseURL.ResolveReference(u)
+			}
 
-		// Resolve relative URL
-		u, err := url.Parse(*src)
-		if err != nil {
-			continue
-		}
-		if !u.IsAbs() {
-			u = baseURL.ResolveReference(u)
-		}
+			// Skip non-HTTP protocols
+			if u.Scheme != "http" && u.Scheme != "https" {
+				return nil, 0, fmt.Errorf("non-HTTP protocol")
+			}
 
-		// Skip non-HTTP protocols
-		if u.Scheme != "http" && u.Scheme != "https" {
-			continue
-		}
-
-		// Fetch and inline
-		dataURI, err := fetchAsset(ctx, u.String())
-		if err != nil {
-			continue
-		}
-
-		script.MustEval("(dataURI) => this.src = dataURI", dataURI)
-		fetched++
-	}
-	return fetched, nil
+			return u, idx, nil
+		},
+		func(el *rod.Element, dataURI string) {
+			el.MustEval("(dataURI) => this.src = dataURI", dataURI)
+		},
+		"script[src]",
+	)
 }
 
-// sanitizeFilename converts URL to a filesystem-safe filename
-func sanitizeFilename(rawURL string) string {
-	u, err := url.Parse(rawURL)
-	if err != nil {
-		return "unknown"
+// parseDomain extracts subdomains and root domain from hostname
+// Returns subdomains (like ["old", "www"]), root domain (like "reddit.com"), and false if invalid
+func parseDomain(hostname string) (subdomains []string, rootDomain string) {
+	if hostname == "" {
+		return nil, ""
 	}
 
-	// Return hostname + path, replacing invalid filesystem characters with underscores
-	replacer := strings.NewReplacer(
-		"/", "_",
-		"\\", "_",
-		":", "_",
-		"*", "_",
-		"?", "_",
-		"\"", "_",
-		"<", "_",
-		">", "_",
-		"|", "_",
-	)
-	result := replacer.Replace(u.Hostname() + u.Path)
+	parts := strings.Split(hostname, ".")
 
-	// Limit filename length to avoid OS limits (take first 64 chars)
-	if len(result) > 64 {
-		result = result[:64]
+	// Handle cases like "example.com" (no subdomain)
+	if len(parts) == 2 {
+		return nil, hostname
 	}
 
-	return result
+	// Handle cases like "www.example.com" or "old.reddit.com"
+	if len(parts) >= 3 {
+		// Subdomains are everything except the last 2 parts
+		subdomains = parts[:len(parts)-2]
+		// Root domain is the last 2 parts
+		rootDomain = strings.Join(parts[len(parts)-2:], ".")
+		return subdomains, rootDomain
+	}
+
+	return nil, hostname
+}
+
+// generateArchivePath creates a path following {domain}/{subdomain}/{path}/{file}.html structure
+func generateArchivePath(u *url.URL) string {
+	hostname := u.Hostname()
+	pathPath := u.Path
+
+	// Parse domain components
+	subdomains, rootDomain := parseDomain(hostname)
+	if rootDomain == "" {
+		rootDomain = "unknown"
+	}
+
+	// Build the path components:
+	// [rootDomain] [subdomains...] [path segments...] [filename]
+	pathComponents := []string{rootDomain}
+	pathComponents = append(pathComponents, subdomains...)
+
+	// Split and add path parts
+	pathSegments := strings.Split(strings.Trim(pathPath, "/"), "/")
+	for _, seg := range pathSegments {
+		if seg != "" {
+			pathComponents = append(pathComponents, seg)
+		}
+	}
+
+	// If no path segments exist (URL was like "example.com/" or "example.com"), use "index"
+	if len(pathSegments) == 0 || (len(pathSegments) == 1 && pathSegments[0] == "") {
+		pathComponents = append(pathComponents, "index")
+	}
+
+	// Reconstruct full path - all segments including filename are already in pathComponents
+	fullPath := filepath.Join(pathComponents...)
+
+	// Ensure the final filename ends with .html
+	if !strings.HasSuffix(fullPath, ".html") {
+		fullPath = fullPath + ".html"
+	}
+
+	return fullPath
+}
+
+// getRootDomain extracts the root domain from a hostname
+// e.g., "www.example.com" -> "example.com", "old.reddit.com" -> "reddit.com"
+func getRootDomain(hostname string) string {
+	parts := strings.Split(hostname, ".")
+	if len(parts) >= 2 {
+		return strings.Join(parts[len(parts)-2:], ".")
+	}
+	return hostname
+}
+
+// shouldArchiveURL determines if a URL should be archived locally based on filters and depth
+func shouldArchiveURL(baseURL, targetURL *url.URL, options types.ArchiveOptions, currentDepth int) bool {
+	// Check depth limit
+	if currentDepth >= options.CrawlDepth {
+		return false
+	}
+
+	// Check domain filter based on settings
+	switch options.DomainFilter {
+	case types.FilterSameDomain:
+		// Only follow links on exactly the same domain
+		return baseURL.Hostname() == targetURL.Hostname()
+
+	case types.FilterSameDomainSubdomain:
+		// Follow links on the same root domain (any subdomain)
+		return getRootDomain(baseURL.Hostname()) == getRootDomain(targetURL.Hostname())
+
+	case types.FilterSameDomainSubdomainSubdir:
+		// Follow links on same root domain AND within same subdirectory path
+		if getRootDomain(baseURL.Hostname()) != getRootDomain(targetURL.Hostname()) {
+			return false
+		}
+		// Check if paths share the same subdirectory structure
+		basePath := filepath.Dir(baseURL.Path)
+		targetPath := filepath.Dir(targetURL.Path)
+		return basePath == targetPath
+
+	default:
+		return false
+	}
+}
+
+// relativizeLinks modifies anchor hrefs to point to archived files when applicable
+func relativizeLinks(ctx context.Context, page *rod.Page, pageURL *url.URL, options types.ArchiveOptions, currentDepth int) error {
+	anchors := page.MustElements("a[href]")
+
+	for _, anchor := range anchors {
+		href, err := anchor.Attribute("href")
+		if err != nil || href == nil {
+			continue
+		}
+
+		// Parse the href as a URL
+		u, err := url.Parse(*href)
+		if err != nil {
+			continue
+		}
+
+		// Skip fragment-only links (e.g., #section)
+		if u.Fragment != "" && u.Scheme == "" && u.Host == "" && u.Path == "" {
+			continue
+		}
+
+		// Convert relative URLs to absolute for processing
+		if !u.IsAbs() {
+			u = pageURL.ResolveReference(u)
+		}
+
+		// Check if this URL should be archived locally
+		if shouldArchiveURL(pageURL, u, options, currentDepth) {
+			// Generate archive paths for both the current page and the target
+			currentArchivePath := generateArchivePath(pageURL)
+			targetArchivePath := generateArchivePath(u)
+
+			// Compute relative path from current to target
+			relPath, err := filepath.Rel(filepath.Dir(currentArchivePath), targetArchivePath)
+			if err != nil {
+				continue
+			}
+
+			// Update the href to point to the local file
+			anchor.MustEval("(path) => this.href = path", relPath)
+		}
+	}
+
+	return nil
 }
 
 func fetchAsset(ctx context.Context, assetURL string) (string, error) {
@@ -326,5 +503,9 @@ func fetchAsset(ctx context.Context, assetURL string) (string, error) {
 }
 
 func writeFile(path, content string) error {
-	return os.WriteFile(path, []byte(content), 0644)
+	// Create parent directories if they don't exist
+	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+		return err
+	}
+	return os.WriteFile(path, []byte(content), 0o644)
 }
