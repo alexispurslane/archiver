@@ -17,9 +17,9 @@ const (
 type DomainFilter int
 
 const (
-	FilterSameDomain DomainFilter = iota // Allow anything on the same domain (e.g., example.com can crawl the entire domain)
-	FilterSameDomainSubdomain            // Allow anything on the same subdomain.domain (e.g., www.example.com can only stay under www.example.com)
-	FilterSameDomainSubdomainSubdir      // Allow anything on the same subdomain.domain/subdir (e.g., www.example.com/blog can only stay under /blog)
+	FilterSameDomain                DomainFilter = iota // Allow anything on the same domain (e.g., example.com can crawl the entire domain)
+	FilterSameDomainSubdomain                           // Allow anything on the same subdomain.domain (e.g., www.example.com can only stay under www.example.com)
+	FilterSameDomainSubdomainSubdir                     // Allow anything on the same subdomain.domain/subdir (e.g., www.example.com/blog can only stay under /blog)
 )
 
 type ArchiveOptions struct {
@@ -30,9 +30,9 @@ type ArchiveOptions struct {
 }
 
 type JobProgress struct {
-	TotalURLs      int
-	ProcessedURLs  int
-	FailedURLs     int
+	TotalURLs     int
+	ProcessedURLs int
+	FailedURLs    int
 }
 
 type URLFailure struct {
@@ -53,11 +53,12 @@ type Job struct {
 }
 
 type JobUpdate struct {
-	JobID            string
-	URL              *url.URL
-	ProgressUpdate   *JobProgress   // Nil if not updating progress
-	Failure          *URLFailure    // Nil if URL succeeded (do not log to failure table if nil)
-	DiscoveredURLs   int            // Count of URLs found during this fetch (not full list to reduce channel memory pressure)
+	JobID          string
+	URL            *url.URL
+	ProgressUpdate *JobProgress // Nil if not updating progress
+	Failure        *URLFailure  // Nil if URL succeeded (do not log to failure table if nil)
+	DiscoveredURLs int          // Count of URLs found during this fetch (not full list to reduce channel memory pressure)
+	State          JobState     // Optional: final job completion state (Done/Failed), zero/pending otherwise
 }
 
 type CrawlResult struct {

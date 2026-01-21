@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"archiver/internal/types"
+	"archiver/internal/utils"
 
 	"github.com/go-rod/rod"
 )
@@ -20,6 +21,18 @@ import (
 const (
 	MaxAssetsPerPage = 20 // Limit assets to prevent hanging on heavy pages
 )
+
+// isDocumentType checks if a URL points to a downloadable document
+func isDocumentType(u *url.URL) bool {
+	docExts := []string{".pdf", ".doc", ".docx", ".txt", ".md", ".rtf", ".odt"}
+	pathLower := strings.ToLower(u.Path)
+	for _, ext := range docExts {
+		if strings.HasSuffix(pathLower, ext) {
+			return true
+		}
+	}
+	return false
+}
 
 // PageFetch fetches a single page and returns its content along with discovered links
 func PageFetch(ctx context.Context,
@@ -35,6 +48,11 @@ func PageFetch(ctx context.Context,
 	// Transform reddit URLs to old.reddit.com for better content capture (before loading)
 	if targetURL.Host == "www.reddit.com" || targetURL.Host == "reddit.com" {
 		targetURL.Host = "old.reddit.com"
+	}
+
+	// Handle documents directly via HTTP download
+	if isDocumentType(targetURL) {
+		return downloadDocument(ctx, targetURL, outputDir)
 	}
 
 	// Get headless page
@@ -79,7 +97,7 @@ func PageFetch(ctx context.Context,
 	}
 
 	// Relativize links to point to archived files
-	if err := relativizeLinks(ctx, page, &originalURL, options, currentDepth); err != nil {
+	if err := utils.RelativizeLinks(page, &originalURL, options, currentDepth); err != nil {
 		return "", nil, fmt.Errorf("failed to relativize links: %w", err)
 	}
 
@@ -90,7 +108,7 @@ func PageFetch(ctx context.Context,
 	page.MustClose()
 
 	// Write HTML to file
-	archivePath := generateArchivePath(targetURL)
+	archivePath := utils.GenerateArchivePath(targetURL)
 	outputPath := filepath.Join(outputDir, archivePath)
 	if err := writeFile(outputPath, html); err != nil {
 		return "", nil, fmt.Errorf("failed to write output file: %w", err)
@@ -308,160 +326,6 @@ func embedScripts(ctx context.Context, page *rod.Page, baseURL *url.URL, fetched
 	)
 }
 
-// parseDomain extracts subdomains and root domain from hostname
-// Returns subdomains (like ["old", "www"]), root domain (like "reddit.com"), and false if invalid
-func parseDomain(hostname string) (subdomains []string, rootDomain string) {
-	if hostname == "" {
-		return nil, ""
-	}
-
-	parts := strings.Split(hostname, ".")
-
-	// Handle cases like "example.com" (no subdomain)
-	if len(parts) == 2 {
-		return nil, hostname
-	}
-
-	// Handle cases like "www.example.com" or "old.reddit.com"
-	if len(parts) >= 3 {
-		// Subdomains are everything except the last 2 parts
-		subdomains = parts[:len(parts)-2]
-		// Root domain is the last 2 parts
-		rootDomain = strings.Join(parts[len(parts)-2:], ".")
-		return subdomains, rootDomain
-	}
-
-	return nil, hostname
-}
-
-// generateArchivePath creates a path following {domain}/{subdomain}/{path}/{file}.html structure
-func generateArchivePath(u *url.URL) string {
-	hostname := u.Hostname()
-	pathPath := u.Path
-
-	// Parse domain components
-	subdomains, rootDomain := parseDomain(hostname)
-	if rootDomain == "" {
-		rootDomain = "unknown"
-	}
-
-	// Build the path components:
-	// [rootDomain] [subdomains...] [path segments...] [filename]
-	pathComponents := []string{rootDomain}
-	pathComponents = append(pathComponents, subdomains...)
-
-	// Split and add path parts
-	pathSegments := strings.Split(strings.Trim(pathPath, "/"), "/")
-	for _, seg := range pathSegments {
-		if seg != "" {
-			pathComponents = append(pathComponents, seg)
-		}
-	}
-
-	// If no path segments exist (URL was like "example.com/" or "example.com"), use "index"
-	if len(pathSegments) == 0 || (len(pathSegments) == 1 && pathSegments[0] == "") {
-		pathComponents = append(pathComponents, "index")
-	}
-
-	// Reconstruct full path - all segments including filename are already in pathComponents
-	fullPath := filepath.Join(pathComponents...)
-
-	// Ensure the final filename ends with .html
-	if !strings.HasSuffix(fullPath, ".html") {
-		fullPath = fullPath + ".html"
-	}
-
-	return fullPath
-}
-
-// getRootDomain extracts the root domain from a hostname
-// e.g., "www.example.com" -> "example.com", "old.reddit.com" -> "reddit.com"
-func getRootDomain(hostname string) string {
-	parts := strings.Split(hostname, ".")
-	if len(parts) >= 2 {
-		return strings.Join(parts[len(parts)-2:], ".")
-	}
-	return hostname
-}
-
-// shouldArchiveURL determines if a URL should be archived locally based on filters and depth
-func shouldArchiveURL(baseURL, targetURL *url.URL, options types.ArchiveOptions, currentDepth int) bool {
-	// Check depth limit
-	if currentDepth >= options.CrawlDepth {
-		return false
-	}
-
-	// Check domain filter based on settings
-	switch options.DomainFilter {
-	case types.FilterSameDomain:
-		// Only follow links on exactly the same domain
-		return baseURL.Hostname() == targetURL.Hostname()
-
-	case types.FilterSameDomainSubdomain:
-		// Follow links on the same root domain (any subdomain)
-		return getRootDomain(baseURL.Hostname()) == getRootDomain(targetURL.Hostname())
-
-	case types.FilterSameDomainSubdomainSubdir:
-		// Follow links on same root domain AND within same subdirectory path
-		if getRootDomain(baseURL.Hostname()) != getRootDomain(targetURL.Hostname()) {
-			return false
-		}
-		// Check if paths share the same subdirectory structure
-		basePath := filepath.Dir(baseURL.Path)
-		targetPath := filepath.Dir(targetURL.Path)
-		return basePath == targetPath
-
-	default:
-		return false
-	}
-}
-
-// relativizeLinks modifies anchor hrefs to point to archived files when applicable
-func relativizeLinks(ctx context.Context, page *rod.Page, pageURL *url.URL, options types.ArchiveOptions, currentDepth int) error {
-	anchors := page.MustElements("a[href]")
-
-	for _, anchor := range anchors {
-		href, err := anchor.Attribute("href")
-		if err != nil || href == nil {
-			continue
-		}
-
-		// Parse the href as a URL
-		u, err := url.Parse(*href)
-		if err != nil {
-			continue
-		}
-
-		// Skip fragment-only links (e.g., #section)
-		if u.Fragment != "" && u.Scheme == "" && u.Host == "" && u.Path == "" {
-			continue
-		}
-
-		// Convert relative URLs to absolute for processing
-		if !u.IsAbs() {
-			u = pageURL.ResolveReference(u)
-		}
-
-		// Check if this URL should be archived locally
-		if shouldArchiveURL(pageURL, u, options, currentDepth) {
-			// Generate archive paths for both the current page and the target
-			currentArchivePath := generateArchivePath(pageURL)
-			targetArchivePath := generateArchivePath(u)
-
-			// Compute relative path from current to target
-			relPath, err := filepath.Rel(filepath.Dir(currentArchivePath), targetArchivePath)
-			if err != nil {
-				continue
-			}
-
-			// Update the href to point to the local file
-			anchor.MustEval("(path) => this.href = path", relPath)
-		}
-	}
-
-	return nil
-}
-
 func fetchAsset(ctx context.Context, assetURL string) (string, error) {
 	req, err := http.NewRequestWithContext(ctx, "GET", assetURL, nil)
 	if err != nil {
@@ -508,4 +372,64 @@ func writeFile(path, content string) error {
 		return err
 	}
 	return os.WriteFile(path, []byte(content), 0o644)
+}
+
+// downloadDocument downloads a document (PDF, DOC, etc.) directly via HTTP
+func downloadDocument(ctx context.Context, targetURL *url.URL, outputDir string) (string, []*url.URL, error) {
+	// Create request with context
+	req, err := http.NewRequestWithContext(ctx, "GET", targetURL.String(), nil)
+	if err != nil {
+		return "", nil, fmt.Errorf("failed to create request: %w", err)
+	}
+
+	client := &http.Client{
+		Timeout: 30 * time.Second,
+	}
+
+	resp, err := client.Do(req)
+	if err != nil {
+		return "", nil, fmt.Errorf("failed to download document: %w", err)
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode != http.StatusOK {
+		return "", nil, fmt.Errorf("failed to fetch document: %s", resp.Status)
+	}
+
+	// Read document content
+	data, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return "", nil, fmt.Errorf("failed to read document: %w", err)
+	}
+
+	// Determine file extension
+	ext := filepath.Ext(targetURL.Path)
+	if ext == "" {
+		// Try to get from Content-Type
+		contentType := resp.Header.Get("Content-Type")
+		switch {
+		case strings.Contains(contentType, "pdf"):
+			ext = ".pdf"
+		case strings.Contains(contentType, "msword") || strings.Contains(contentType, "word"):
+			ext = ".doc"
+		default:
+			ext = ".bin"
+		}
+	}
+
+	// Generate output path
+	archivePath := utils.GenerateArchivePath(targetURL)
+	// Adjust extension if needed
+	if !strings.HasSuffix(archivePath, ext) {
+		archivePath = strings.TrimSuffix(archivePath, filepath.Ext(archivePath)) + ext
+	}
+	outputPath := filepath.Join(outputDir, archivePath)
+
+	// Write file
+	if err := os.WriteFile(outputPath, data, 0o644); err != nil {
+		return "", nil, fmt.Errorf("failed to write document: %w", err)
+	}
+
+	// Documents don't contain links to follow
+	return "", nil, nil
 }
