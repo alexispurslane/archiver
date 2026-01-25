@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
+	"log"
 	"net/url"
 	"time"
 
@@ -373,4 +374,182 @@ func resumeProcessingJobs(opCtx context.Context, db *sql.DB, stmts *preparedStat
 	}
 
 	return nil
+}
+
+// QueryJobs fetches jobs from the database with optional state filtering
+func QueryJobs(ctx context.Context, db *sql.DB, stateFilter string) ([]types.Job, error) {
+	query := `
+		SELECT id, start_url, max_depth, state, created_at, updated_at, options,
+			   progress_total, progress_processed, progress_failed
+		FROM jobs
+	`
+	var args []interface{}
+
+	if stateFilter != "" {
+		var state types.JobState
+		switch stateFilter {
+		case "pending":
+			state = types.JobStatePending
+		case "processing":
+			state = types.JobStateProcessing
+		case "done":
+			state = types.JobStateDone
+		case "failed":
+			state = types.JobStateFailed
+		default:
+			return nil, fmt.Errorf("invalid state filter: %s", stateFilter)
+		}
+		query += " WHERE state = ?"
+		args = append(args, state)
+	}
+
+	query += " ORDER BY created_at DESC"
+
+	rows, err := db.QueryContext(ctx, query, args...)
+	if err != nil {
+		return nil, fmt.Errorf("failed to query jobs: %w", err)
+	}
+	defer rows.Close()
+
+	var jobs []types.Job
+	for rows.Next() {
+		var job types.Job
+		var startURLStr, optionsJSON, createdAt, updatedAt string
+
+		err := rows.Scan(
+			&job.ID,
+			&startURLStr,
+			&job.MaxDepth,
+			&job.State,
+			&createdAt,
+			&updatedAt,
+			&optionsJSON,
+			&job.Progress.TotalURLs,
+			&job.Progress.ProcessedURLs,
+			&job.Progress.FailedURLs,
+		)
+		if err != nil {
+			return nil, fmt.Errorf("failed to scan job row: %w", err)
+		}
+
+		job.StartURL, err = url.Parse(startURLStr)
+		if err != nil {
+			return nil, fmt.Errorf("failed to parse start URL %s: %w", startURLStr, err)
+		}
+
+		if err := json.Unmarshal([]byte(optionsJSON), &job.Options); err != nil {
+			return nil, fmt.Errorf("failed to unmarshal options for job %s: %w", job.ID, err)
+		}
+
+		job.CreatedAt, err = time.Parse(time.RFC3339, createdAt)
+		if err != nil {
+			return nil, fmt.Errorf("failed to parse created_at for job %s: %w", job.ID, err)
+		}
+		job.UpdatedAt, err = time.Parse(time.RFC3339, updatedAt)
+		if err != nil {
+			return nil, fmt.Errorf("failed to parse updated_at for job %s: %w", job.ID, err)
+		}
+
+		jobs = append(jobs, job)
+	}
+
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("error iterating job rows: %w", err)
+	}
+
+	return jobs, nil
+}
+
+// GetJob fetches a single job by ID from the database
+func GetJob(ctx context.Context, db *sql.DB, jobID string) (*types.Job, error) {
+	query := `
+		SELECT id, start_url, max_depth, state, created_at, updated_at, options,
+			   progress_total, progress_processed, progress_failed
+		FROM jobs
+		WHERE id = ?
+	`
+
+	var job types.Job
+	var startURLStr, optionsJSON, createdAt, updatedAt string
+
+	err := db.QueryRowContext(ctx, query, jobID).Scan(
+		&job.ID,
+		&startURLStr,
+		&job.MaxDepth,
+		&job.State,
+		&createdAt,
+		&updatedAt,
+		&optionsJSON,
+		&job.Progress.TotalURLs,
+		&job.Progress.ProcessedURLs,
+		&job.Progress.FailedURLs,
+	)
+	if err != nil {
+		if err == sql.ErrNoRows {
+			return nil, nil
+		}
+		return nil, fmt.Errorf("failed to query job: %w", err)
+	}
+
+	job.StartURL, err = url.Parse(startURLStr)
+	if err != nil {
+		return nil, fmt.Errorf("failed to parse start URL %s: %w", startURLStr, err)
+	}
+
+	if err := json.Unmarshal([]byte(optionsJSON), &job.Options); err != nil {
+		return nil, fmt.Errorf("failed to unmarshal options for job %s: %w", job.ID, err)
+	}
+
+	job.CreatedAt, err = time.Parse(time.RFC3339, createdAt)
+	if err != nil {
+		return nil, fmt.Errorf("failed to parse created_at for job %s: %w", job.ID, err)
+	}
+	job.UpdatedAt, err = time.Parse(time.RFC3339, updatedAt)
+	if err != nil {
+		return nil, fmt.Errorf("failed to parse updated_at for job %s: %w", job.ID, err)
+	}
+
+	return &job, nil
+}
+
+// GetJobFailures fetches failure logs for a specific job
+func GetJobFailures(ctx context.Context, db *sql.DB, jobID string) ([]types.URLFailure, error) {
+	query := `
+		SELECT url, error_message
+		FROM url_failure_log
+		WHERE job_id = ?
+		ORDER BY rowid DESC
+	`
+
+	rows, err := db.QueryContext(ctx, query, jobID)
+	if err != nil {
+		return nil, fmt.Errorf("failed to query failures: %w", err)
+	}
+	defer rows.Close()
+
+	var failures []types.URLFailure
+	for rows.Next() {
+		var failure types.URLFailure
+		var urlStr string
+
+		err := rows.Scan(&urlStr, &failure.ErrorMessage)
+		if err != nil {
+			return nil, fmt.Errorf("failed to scan failure row: %w", err)
+		}
+
+		failure.URL, err = url.Parse(urlStr)
+		if err != nil {
+			log.Printf("Warning: failed to parse failed URL %s: %v", urlStr, err)
+			continue
+		}
+		failure.JobID = jobID
+
+		failures = append(failures, failure)
+	}
+
+	if err := rows.Err(); err != nil {
+		return nil, fmt.Errorf("error iterating failure rows: %w", err)
+	}
+
+	return failures, nil
 }

@@ -1,0 +1,65 @@
+{{define "title"}}New Job{{end}}
+
+{{define "head"}}
+{{end}}
+
+{{define "content"}}
+<h1>Submit a New Archiving Job</h1>
+<p>Enter a URL to start archiving:</p>
+
+<form action="/jobs" method="post">
+    <fieldset class="grid">
+        <div>
+            <label for="url">Start URL</label>
+            <input type="url" id="url" name="url" placeholder="https://example.com" required>
+            <small>The URL to start crawling from</small>
+        </div>
+        <div>
+            <label for="depth">Crawl Depth</label>
+            <input type="number" id="depth" name="depth" value="1" min="1" max="10">
+            <small>How many levels deep to follow links (1-10)</small>
+        </div>
+        <div>
+            <label for="domain_filter">Domain Filter</label>
+            <select id="domain_filter" name="domain_filter">
+                <option value="subdomain">Same Subdomain</option>
+                <option value="same-domain">Same Domain</option>
+                <option value="subdir">Same Subdirectory</option>
+            </select>
+            <small>Which links to follow during crawl</small>
+        </div>
+        <div>
+            <label for="file_types">File Types</label>
+            <input type="text" id="file_types" name="file_types" value="html,htm" placeholder="html,htm,txt">
+            <small>Comma-separated file extensions to archive</small>
+        </div>
+        <div>
+            <label>
+                <input type="checkbox" name="reader_mode">
+                Reader Mode
+            </label>
+            <small>Optimize pages for reading</small>
+        </div>
+        <div>
+            <button type="submit">Start Archiving</button>
+        </div>
+    </fieldset>
+</form>
+
+<article>
+    <header><strong>Detailed Guide</strong></header>
+    <p><strong>Domain Filter Options:</strong></p>
+    <ul>
+        <li><em>Same Subdomain:</em> Only follow links on exactly the same subdomain (www.example.com)</li>
+        <li><em>Same Domain:</em> Follow links across all subdomains (example.com, www.example.com, blog.example.com)</li>
+        <li><em>Same Subdirectory:</em> Only follow links within the same subdirectory path (example.com/blog/*)</li>
+    </ul>
+    <p><strong>File Types:</strong></p>
+    <p>Specify which file extensions to download. Common value: <code>html,htm</code></p>
+</article>
+{{end}}
+
+{{define "scripts"}}
+{{end}}
+
+{{template "base.html" .}}

@@ -2,136 +2,66 @@ package main
 
 import (
 	"flag"
-	"fmt"
 	"log"
-	"net/url"
+	"net/http"
 	"os"
-	"strings"
-	"time"
 
-	"archiver/internal/job/manager"
+	"archiver/internal/db"
+	httpserver "archiver/internal/http"
 	"archiver/internal/types"
-
-	"github.com/go-rod/rod"
 )
 
 func main() {
-	urlFlag := flag.String("url", "", "Start URL to crawl (required)")
-	depthFlag := flag.Int("depth", 1, "Maximum crawl depth")
-	domainFilterFlag := flag.String("domain-filter", "subdomain", "Domain filter: same-domain, subdomain, subdir")
-	fileTypesFlag := flag.String("file-types", "html,htm", "Comma-separated file types to archive")
-	readerModeFlag := flag.Bool("reader-mode", false, "Enable reader mode")
-	outputDirFlag := flag.String("output", "", "Output directory (default: temp dir)")
+	port := flag.String("port", "8080", "HTTP server port")
+	dataDir := flag.String("data-dir", "./data", "Data directory for archives")
+	dbPath := flag.String("db", "./data/archiver.db", "Database file path")
+	templatesDir := flag.String("templates-dir", "./templates", "Templates directory")
 	flag.Parse()
 
-	if *urlFlag == "" {
-		flag.Usage()
-		log.Fatal("--url is required")
+	// Create data directory if it doesn't exist
+	if err := os.MkdirAll(*dataDir, 0755); err != nil {
+		log.Fatalf("Failed to create data directory: %v", err)
 	}
 
-	targetURL, err := url.Parse(*urlFlag)
+	// Open database
+	database, err := db.OpenDatabase(*dbPath)
 	if err != nil {
-		log.Fatalf("Invalid URL: %v", err)
+		log.Fatalf("Failed to open database: %v", err)
 	}
+	defer database.Close()
 
-	// Parse domain filter
-	var domainFilter types.DomainFilter
-	switch strings.ToLower(*domainFilterFlag) {
-	case "same-domain":
-		domainFilter = types.FilterSameDomain
-	case "subdomain":
-		domainFilter = types.FilterSameDomainSubdomain
-	case "subdir":
-		domainFilter = types.FilterSameDomainSubdomainSubdir
-	default:
-		log.Fatalf("Invalid domain-filter: %s (must be same-domain, subdomain, or subdir)", *domainFilterFlag)
-	}
-
-	// Parse file types
-	fileTypes := strings.Split(*fileTypesFlag, ",")
-	for i, ft := range fileTypes {
-		fileTypes[i] = strings.TrimSpace(ft)
-	}
-
-	// Setup output directory
-	outputDir := *outputDirFlag
-	if outputDir == "" {
-		outputDir, err = os.MkdirTemp("", "archiver-*")
-		if err != nil {
-			log.Fatalf("Failed to create temp dir: %v", err)
-		}
-	} else {
-		if err := os.MkdirAll(outputDir, 0755); err != nil {
-			log.Fatalf("Failed to create output dir: %v", err)
-		}
-	}
-
-	// Create browser instance
-	browser := rod.New().MustConnect()
-	defer browser.MustClose()
-
-	// Create job
-	jobID := fmt.Sprintf("job-%d", time.Now().Unix())
-	job := types.Job{
-		ID:       jobID,
-		StartURL: targetURL,
-		MaxDepth: *depthFlag,
-		State:    types.JobStatePending,
-		Progress: types.JobProgress{},
-		Options: types.ArchiveOptions{
-			CrawlDepth:   *depthFlag,
-			DomainFilter: domainFilter,
-			FileTypes:    fileTypes,
-			ReaderMode:   *readerModeFlag,
-		},
-		CreatedAt: time.Now(),
-		UpdatedAt: time.Now(),
-	}
-
-	// Create job updates channel
+	// Initialize global channels
+	newJobs := make(chan types.Job, types.MaxURLQueueSize)
 	jobUpdates := make(chan types.JobUpdate, types.MaxDBUpdates)
-	done := make(chan struct{})
 
-	// Start job update listener
+	// Start database manager goroutine
 	go func() {
-		for update := range jobUpdates {
-			timestamp := time.Now().Format(time.RFC3339)
-
-			if update.State != 0 {
-				stateStr := "PENDING"
-				switch update.State {
-				case types.JobStateProcessing:
-					stateStr = "PROCESSING"
-				case types.JobStateDone:
-					stateStr = "DONE"
-				case types.JobStateFailed:
-					stateStr = "FAILED"
-				}
-				log.Printf("[%s] Job %s state: %s", timestamp, job.ID, stateStr)
-			}
-
-			if update.Failure != nil {
-				log.Printf("[%s] FAILURE: %s - %s", timestamp, update.Failure.URL.String(), update.Failure.ErrorMessage)
-			} else if update.URL != nil && update.DiscoveredURLs > 0 {
-				log.Printf("[%s] Fetched %s - discovered %d URLs", timestamp, update.URL.String(), update.DiscoveredURLs)
-			} else if update.URL != nil {
-				log.Printf("[%s] Fetched %s", timestamp, update.URL.String())
-			}
+		errorLogger := func(err error) {
+			log.Printf("Database manager error: %v", err)
 		}
-		close(done)
+		if err := db.RunDatabaseManager(database, newJobs, jobUpdates, errorLogger); err != nil {
+			log.Fatalf("Database manager failed: %v", err)
+		}
 	}()
 
-	log.Printf("Starting job %s: %s", job.ID, job.StartURL.String())
-	log.Printf("Output directory: %s", outputDir)
-	log.Printf("Options: depth=%d, filter=%v, types=%v, reader=%v",
-		job.Options.CrawlDepth, job.Options.DomainFilter, job.Options.FileTypes, job.Options.ReaderMode)
+	// Create HTTP server (Tier 1)
+	mux := http.NewServeMux()
+	server, err := httpserver.NewServer(database, newJobs, *dataDir, *templatesDir)
+	if err != nil {
+		log.Fatalf("Failed to create HTTP server: %v", err)
+	}
 
-	// Run job manager
-	manager.RunJobManager(job, jobUpdates, browser, outputDir)
+	server.RegisterRoutes(mux)
 
-	// Close channel and wait for listener
-	close(jobUpdates)
-	<-done
+	addr := ":" + *port
+	log.Printf("Starting HTTP server on %s", addr)
+	log.Printf("Data directory: %s", *dataDir)
+	log.Printf("Templates directory: %s", *templatesDir)
 
-	log.Println("Job completed")
+	log.Printf("Database: %s", *dbPath)
+	log.Printf("Archiver system started successfully")
+
+	if err := http.ListenAndServe(addr, mux); err != nil {
+		log.Fatalf("Server failed: %v", err)
+	}
 }

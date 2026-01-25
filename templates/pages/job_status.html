@@ -1,0 +1,111 @@
+{{define "title"}}Job {{.Job.ID}}{{end}}
+
+{{define "content"}}
+<article>
+    <header><strong>Job Details</strong></header>
+
+    <div class="grid">
+        <div>
+            <label>Job ID</label>
+            <output>{{.Job.ID}}</output>
+        </div>
+        <div>
+            <label>State</label>
+            <output>
+                {{if eq .Job.State 0}}<span role="alert">Pending</span>{{end}}
+                {{if eq .Job.State 1}}<span style="color: blue;">Processing</span>{{end}}
+                {{if eq .Job.State 2}}<span style="color: green;">Done</span>{{end}}
+                {{if eq .Job.State 3}}<span style="color: red;">Failed</span>{{end}}
+            </output>
+        </div>
+        <div>
+            <label>Start URL</label>
+            <output><a href="{{.Job.StartURL.String}}" target="_blank">{{.Job.StartURL.String}}</a></output>
+        </div>
+        <div>
+            <label>Max Depth</label>
+            <output>{{.Job.MaxDepth}}</output>
+        </div>
+        <div>
+            <label>Domain Filter</label>
+            <output>
+                {{if eq .Job.Options.DomainFilter 0}}Same Domain{{end}}
+                {{if eq .Job.Options.DomainFilter 1}}Same Subdomain{{end}}
+                {{if eq .Job.Options.DomainFilter 2}}Same Subdirectory{{end}}
+            </output>
+        </div>
+        <div>
+            <label>File Types</label>
+            <output>{{printf "%v" .Job.Options.FileTypes}}</output>
+        </div>
+        <div>
+            <label>Reader Mode</label>
+            <output>{{if .Job.Options.ReaderMode}}Enabled{{else}}Disabled{{end}}</output>
+        </div>
+        <div>
+            <label>Created</label>
+            <output>{{.Job.CreatedAt.Format "2006-01-02 15:04:05"}}</output>
+        </div>
+        <div>
+            <label>Updated</label>
+            <output>{{.Job.UpdatedAt.Format "2006-01-02 15:04:05"}}</output>
+        </div>
+    </div>
+</article>
+
+<article>
+    <header><strong>Progress</strong></header>
+    <progress value="{{.Job.Progress.ProcessedURLs}}" max="{{.Job.Progress.TotalURLs}}">
+        {{.Job.Progress.ProcessedURLs}} / {{.Job.Progress.TotalURLs}}
+    </progress>
+    <div class="grid" style="margin-top: 1rem;">
+        <div>
+            <label>Total URLs</label>
+            <output>{{.Job.Progress.TotalURLs}}</output>
+        </div>
+        <div>
+            <label>Processed</label>
+            <output>{{.Job.Progress.ProcessedURLs}}</output>
+        </div>
+        <div>
+            <label>Failed</label>
+            <output style="color: {{if gt .Job.Progress.FailedURLs 0}}red{{else}}inherit{{end}};">
+                {{.Job.Progress.FailedURLs}}
+            </output>
+        </div>
+    </div>
+</article>
+
+{{if eq .Job.State 2}}
+<article>
+    <header><strong>Actions</strong></header>
+    <div>
+        <a href="/archive/{{.Job.ID}}/" role="button">Browse Archive</a>
+    </div>
+</article>
+{{end}}
+
+{{if .Failures}}
+<article>
+    <header><strong>Failed URLs ({{len .Failures}})</strong></header>
+    <table role="grid">
+        <thead>
+            <tr>
+                <th scope="col">URL</th>
+                <th scope="col">Error</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range .Failures}}
+            <tr>
+                <td><a href="{{.URL.String}}" target="_blank">{{.URL.String}}</a></td>
+                <td style="color: red;">{{.ErrorMessage}}</td>
+            </tr>
+            {{end}}
+        </tbody>
+    </table>
+</article>
+{{end}}
+{{end}}
+
+{{template "base.html" .}}

@@ -1,0 +1,25 @@
+{{define "title"}}Jobs{{end}}
+
+
+
+{{define "content"}}
+<h1>Job List</h1>
+
+<!-- State filter tabs -->
+<div style="margin-bottom: 2rem;">
+    {{$all := not .ActiveState}}
+    <button hx-get="/jobs?state=" hx-target="#jobs-table" class="contrast {{if $all}}selected{{end}}">All</button>
+    {{$pending := eq .ActiveState "pending"}}
+    <button hx-get="/jobs?state=pending" hx-target="#jobs-table" class="contrast {{if $pending}}selected{{end}}">Pending</button>
+    {{$processing := eq .ActiveState "processing"}}
+    <button hx-get="/jobs?state=processing" hx-target="#jobs-table" class="contrast {{if $processing}}selected{{end}}">Processing</button>
+    {{$done := eq .ActiveState "done"}}
+    <button hx-get="/jobs?state=done" hx-target="#jobs-table" class="contrast {{if $done}}selected{{end}}">Done</button>
+    {{$failed := eq .ActiveState "failed"}}
+    <button hx-get="/jobs?state=failed" hx-target="#jobs-table" class="contrast {{if $failed}}selected{{end}}">Failed</button>
+</div>
+
+{{template "jobs-table" .}}
+{{end}}
+
+{{template "base.html" .}}

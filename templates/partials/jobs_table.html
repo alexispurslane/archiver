@@ -1,0 +1,50 @@
+{{define "jobs-table"}}
+<div id="jobs-table">
+    {{if .Jobs}}
+    <table role="grid">
+        <thead>
+            <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Start URL</th>
+                <th scope="col">Depth</th>
+                <th scope="col">State</th>
+                <th scope="col">Progress</th>
+                <th scope="col">Created</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{range .Jobs}}
+            <tr>
+                <td><strong>{{.ID}}</strong></td>
+                <td>{{.StartURL.String}}</td>
+                <td>{{.MaxDepth}}</td>
+                <td>
+                    {{if eq .State 0}}<span role="alert">Pending</span>{{end}}
+                    {{if eq .State 1}}<span style="color: blue;">Processing</span>{{end}}
+                    {{if eq .State 2}}<span style="color: green;">Done</span>{{end}}
+                    {{if eq .State 3}}<span style="color: red;">Failed</span>{{end}}
+                </td>
+                <td>{{.Progress.ProcessedURLs}} / {{.Progress.TotalURLs}}
+                    {{if gt .Progress.FailedURLs 0}}
+                    <small style="color: red;">({{.Progress.FailedURLs}} failed)</small>
+                    {{end}}
+                </td>
+                <td>{{.CreatedAt.Format "2006-01-02 15:04"}}</td>
+                <td>
+                    <a href="/jobs/{{.ID}}" role="button">View</a>
+                    {{if eq .State 2}}
+                    <a href="/archive/{{.ID}}/" role="button" class="secondary">Browse</a>
+                    {{end}}
+                </td>
+            </tr>
+            {{end}}
+        </tbody>
+    </table>
+    {{else}}
+    <article>
+        <p><em>No jobs found.</em></p>
+    </article>
+    {{end}}
+</div>
+{{end}}

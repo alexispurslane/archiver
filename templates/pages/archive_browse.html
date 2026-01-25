@@ -1,0 +1,62 @@
+{{define "title"}}Archive - {{.Job.ID}}{{end}}
+
+{{define "content"}}
+<article>
+    <header>
+        <strong>Archive Browser</strong>
+        <small>Job: {{.Job.ID}}</small>
+    </header>
+
+    <div>
+        <label>Start URL</label>
+        <small><a href="{{.Job.StartURL.String}}" target="_blank">{{.Job.StartURL.String}}</a></small>
+    </div>
+
+    <div>
+        <label>Browsing Path</label>
+        <output><code>{{if .BrowsePath}}{{.BrowsePath}}{{else}}/{{end}}</code></output>
+    </div>
+</article>
+
+<article>
+    <header><strong>Files &amp; Folders</strong></header>
+
+    {{if .Files}}
+    <table role="grid">
+        <thead>
+            <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{if .BrowsePath}}
+            <tr>
+                <td><strong>..</strong> (parent directory)</td>
+                <td>
+                    <a href="/archive/{{.Job.ID}}/{{.BrowsePath}}/../" role="button" class="secondary">Up</a>
+                </td>
+            </tr>
+            {{end}}
+
+            {{range .Files}}
+            <tr>
+                <td>{{.}}</td>
+                <td>
+                    <a href="/archive/{{$.Job.ID}}{{if $.BrowsePath}}/{{$.BrowsePath}}{{end}}/{{.}}" target="_blank" role="button" class="secondary">View</a>
+                </td>
+            </tr>
+            {{end}}
+        </tbody>
+    </table>
+    {{else}}
+    <p><em>No files found in this directory.</em></p>
+    {{end}}
+</article>
+
+<div>
+    <a href="/jobs/{{.Job.ID}}" role="button">&larr; Back to Job Status</a>
+    </div>
+    {{end}}
+
+    {{template "base.html" .}}
