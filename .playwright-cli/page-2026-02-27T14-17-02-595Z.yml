@@ -1,0 +1,208 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - link "DuckDuckGo home" [ref=e7] [cursor=pointer]:
+            - /url: /
+            - generic [ref=e9]: DuckDuckGo
+          - generic [ref=e15]:
+            - combobox "Search privately" [ref=e17]: postgres
+            - button "search" [ref=e19] [cursor=pointer]:
+              - img [ref=e20]
+        - generic [ref=e23]:
+          - generic [ref=e24]:
+            - generic [ref=e26]:
+              - banner [ref=e27]:
+                - img [ref=e28]
+                - paragraph [ref=e29]: Upgrade to our browser.
+              - generic [ref=e30]:
+                - generic [ref=e31]:
+                  - img [ref=e32]
+                  - generic [ref=e33]:
+                    - img [ref=e34]
+                    - img [ref=e35]
+                - paragraph [ref=e36]:
+                  - generic [ref=e37]:
+                    - text: Try the
+                    - strong [ref=e38]: DuckDuckGo Browser.
+                    - text: Fast. Free. Private.
+                - link "Download Browser" [ref=e39] [cursor=pointer]:
+                  - /url: https://duckduckgo.com/mac?origin=funnel_browser_searchresults__popover
+                  - img [ref=e40]
+                  - generic [ref=e42]: Download Browser
+              - paragraph [ref=e45]:
+                - generic [ref=e46]: Free
+            - button [ref=e48] [cursor=pointer]:
+              - img [ref=e49]
+          - button "Open menu" [ref=e51] [cursor=pointer]:
+            - generic [ref=e52]: Open menu
+            - img [ref=e53]
+      - navigation [ref=e59]:
+        - list [ref=e60]:
+          - listitem [ref=e61]:
+            - link "All" [ref=e62] [cursor=pointer]:
+              - /url: /?q=postgres&ia=web
+              - img [ref=e63]
+              - text: All
+          - listitem [ref=e66]:
+            - link "Images" [ref=e67] [cursor=pointer]:
+              - /url: /?q=postgres&ia=images&iax=images
+          - listitem [ref=e68]:
+            - link "Videos" [ref=e69] [cursor=pointer]:
+              - /url: /?q=postgres&ia=videos&iax=videos
+          - listitem [ref=e70]:
+            - link "News" [ref=e71] [cursor=pointer]:
+              - /url: /?q=postgres&ia=news&iar=news
+          - listitem [ref=e72]:
+            - link "Maps" [ref=e73] [cursor=pointer]:
+              - /url: /?q=postgres&iaxm=maps
+          - listitem [ref=e74]:
+            - link "Shopping" [ref=e75] [cursor=pointer]:
+              - /url: /?q=postgres&ia=shopping&iax=shopping
+        - list [ref=e76]:
+          - listitem [ref=e77]:
+            - link "Duck.ai" [ref=e79] [cursor=pointer]:
+              - /url: /?q=postgres&ia=chat
+              - img [ref=e80]
+              - text: Duck.ai
+          - listitem [ref=e84]:
+            - button "Search Settings ✀" [ref=e86] [cursor=pointer]:
+              - img [ref=e87]
+              - generic [ref=e90]: Search Settings
+              - generic [ref=e93]: ✀
+    - navigation [ref=e100]:
+      - generic [ref=e103] [cursor=pointer]:
+        - generic [ref=e111]: Protected
+        - img [ref=e112]: ▼
+      - generic [ref=e116] [cursor=pointer]:
+        - generic [ref=e120]: All regions
+        - img [ref=e121]: ▼
+      - generic [ref=e125] [cursor=pointer]:
+        - generic [ref=e126]: "Safe search: moderate"
+        - img [ref=e127]: ▼
+      - generic [ref=e131] [cursor=pointer]:
+        - generic [ref=e132]: Any time
+        - img [ref=e133]: ▼
+    - list [ref=e136]:
+      - button "Close menu" [ref=e137] [cursor=pointer]:
+        - generic [ref=e138]: Close menu
+        - img [ref=e139]
+      - generic [ref=e143]:
+        - generic [ref=e144]:
+          - paragraph [ref=e145]: Upgrade to our Private Browser
+          - paragraph [ref=e146]: Fast. Secure. Free.
+        - link "Install Mac Browser" [ref=e147] [cursor=pointer]:
+          - /url: /mac
+          - img [ref=e148]
+          - text: Install Mac Browser
+      - list [ref=e150]:
+        - listitem [ref=e151]: Search
+        - listitem [ref=e152]:
+          - link "Homepage" [ref=e153] [cursor=pointer]:
+            - /url: https://start.duckduckgo.com/
+        - listitem [ref=e154]:
+          - link "Themes" [ref=e155] [cursor=pointer]:
+            - /url: /settings#appearance
+        - listitem [ref=e156]:
+          - link "Settings" [ref=e157] [cursor=pointer]:
+            - /url: /settings
+      - list [ref=e158]:
+        - listitem [ref=e159]: Share Feedback
+        - listitem [ref=e160]:
+          - generic [ref=e163]:
+            - button "Positive feedback" [ref=e164] [cursor=pointer]:
+              - img [ref=e165]
+            - button "Negative feedback" [ref=e168] [cursor=pointer]:
+              - img [ref=e169]
+      - list [ref=e172]:
+        - listitem [ref=e173]: Downloads
+        - listitem [ref=e174]:
+          - link "iOS Browser" [ref=e175] [cursor=pointer]:
+            - /url: https://apps.apple.com/app/duckduckgo-private-browser/id663592361?platform=iphone&pt=866401&mt=8&ct=serp-atb-serp
+        - listitem [ref=e176]:
+          - link "Android Browser" [ref=e177] [cursor=pointer]:
+            - /url: https://play.google.com/store/apps/details?id=com.duckduckgo.mobile.android&referrer=utm_campaign%3Dserp-atb-serp%26origin%3Dfunnel_playstore_searchresults
+        - listitem [ref=e178]:
+          - link "Mac Browser" [ref=e179] [cursor=pointer]:
+            - /url: /mac?origin=funnel_browser_searchresults
+        - listitem [ref=e180]:
+          - link "Windows Browser" [ref=e181] [cursor=pointer]:
+            - /url: /windows?origin=funnel_browser_searchresults
+        - listitem [ref=e182]:
+          - link "Browser Extensions" [ref=e183] [cursor=pointer]:
+            - /url: /duckduckgo-help-pages/desktop/adding-duckduckgo-to-your-browser/
+      - list [ref=e184]:
+        - listitem [ref=e185]: More From DuckDuckGo
+        - listitem [ref=e186]:
+          - link "DuckDuckGo Subscription" [ref=e187] [cursor=pointer]:
+            - /url: /pro?origin=funnel_pro_searchresults
+        - listitem [ref=e188]:
+          - link "Duck.ai" [ref=e189] [cursor=pointer]:
+            - /url: https://duck.ai
+        - listitem [ref=e190]:
+          - link "Email Protection" [ref=e191] [cursor=pointer]:
+            - /url: /email
+        - listitem [ref=e192]:
+          - link "Newsletter" [ref=e193] [cursor=pointer]:
+            - /url: /newsletter
+        - listitem [ref=e194]:
+          - link "Blog" [ref=e195] [cursor=pointer]:
+            - /url: /blog
+        - listitem [ref=e196]:
+          - link "Podcast NEW" [ref=e197] [cursor=pointer]:
+            - /url: https://insideduckduckgo.substack.com/?showWelcome=true
+            - text: Podcast
+            - generic [ref=e200]: NEW
+      - list [ref=e201]:
+        - listitem [ref=e202]: Learn More
+        - listitem [ref=e203]:
+          - link "What’s New" [ref=e204] [cursor=pointer]:
+            - /url: /updates
+        - listitem [ref=e205]:
+          - link "Compare Privacy" [ref=e206] [cursor=pointer]:
+            - /url: /compare-privacy
+        - listitem [ref=e207]:
+          - link "About Our Browser" [ref=e208] [cursor=pointer]:
+            - /url: /app
+        - listitem [ref=e209]:
+          - link "About DuckDuckGo" [ref=e210] [cursor=pointer]:
+            - /url: /about
+      - list [ref=e211]:
+        - listitem [ref=e212]: Other Resources
+        - listitem [ref=e213]:
+          - link "Help" [ref=e214] [cursor=pointer]:
+            - /url: /duckduckgo-help-pages
+        - listitem [ref=e215]:
+          - link "Community" [ref=e216] [cursor=pointer]:
+            - /url: https://www.reddit.com/r/duckduckgo/
+        - listitem [ref=e217]:
+          - link "Careers" [ref=e218] [cursor=pointer]:
+            - /url: /careers
+        - listitem [ref=e219]:
+          - link "Privacy Policy" [ref=e220] [cursor=pointer]:
+            - /url: /privacy
+        - listitem [ref=e221]:
+          - link "Terms of Service" [ref=e222] [cursor=pointer]:
+            - /url: /terms
+        - listitem [ref=e223]:
+          - link "Press Kit" [ref=e224] [cursor=pointer]:
+            - /url: /press
+        - listitem [ref=e225]:
+          - link "Advertise on Search" [ref=e226] [cursor=pointer]:
+            - /url: /duckduckgo-help-pages/company/advertise-on-duckduckgo-search
+  - generic [ref=e232]:
+    - img [ref=e233]
+    - generic [ref=e249]:
+      - heading "Get Our Mac Browser" [level=3] [ref=e250]
+      - paragraph [ref=e251]: Protect your data as you search and browse.
+    - link "Download" [ref=e252] [cursor=pointer]:
+      - /url: https://duckduckgo.com/mac?origin=funnel_browser_searchresults__footercard
+      - img [ref=e253]
+      - text: Download
+  - generic [ref=e257]:
+    - generic [ref=e258]: Unfortunately, bots use DuckDuckGo too.
+    - generic [ref=e259]: Please complete the following challenge to confirm this search was made by a human.
+    - generic [ref=e260]: "Select all squares containing a duck:"
+    - button "Submit" [ref=e282] [cursor=pointer]
+  - button "Share Feedback" [ref=e286] [cursor=pointer]

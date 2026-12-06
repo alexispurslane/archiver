@@ -1,0 +1,709 @@
+- generic [ref=e1]:
+  - main [ref=e5]:
+    - article [ref=e6]:
+      - generic [ref=e7]:
+        - generic [ref=e12]:
+          - link "Learn about DuckDuckGo" [ref=e14] [cursor=pointer]:
+            - /url: /about
+          - search "Search the web with DuckDuckGo" [ref=e18]:
+            - generic [ref=e19]:
+              - combobox "Search with DuckDuckGo" [active] [ref=e22]
+              - group [ref=e25]:
+                - generic [ref=e27] [cursor=pointer]:
+                  - radio "Search Search" [checked]
+                  - generic "Search" [ref=e28]:
+                    - button "Search" [ref=e29]:
+                      - img [ref=e30]
+                    - text: Search
+                - generic [ref=e35] [cursor=pointer]:
+                  - radio "Duck.ai Duck.ai"
+                  - generic "Duck.ai" [ref=e36]:
+                    - button "Duck.ai" [ref=e37]:
+                      - img [ref=e38]
+                    - text: Duck.ai
+          - generic [ref=e42]:
+            - link "Duck.ai" [ref=e43] [cursor=pointer]:
+              - /url: https://duck.ai/?origin=funnel_home_website
+              - img [ref=e45]
+              - text: Duck.ai
+            - navigation "navigation" [ref=e49]:
+              - list [ref=e50]:
+                - listitem [ref=e51]:
+                  - generic [ref=e52]: Main navigation menu closed
+                  - button "Menu" [ref=e53] [cursor=pointer]:
+                    - generic [ref=e54]: Menu
+                    - img [ref=e55]
+        - generic [ref=e58]:
+          - heading "Switch to DuckDuckGo. It’s private and free!" [level=2] [ref=e59]
+          - list [ref=e60]:
+            - listitem [ref=e61]:
+              - paragraph [ref=e63]: Make DuckDuckGo your default search engine.
+              - generic [ref=e64] [cursor=pointer]: Set As Default Search
+            - listitem [ref=e65]:
+              - generic [ref=e66]:
+                - paragraph [ref=e67]: Best Privacy
+                - img [ref=e68]
+              - paragraph [ref=e71]: Get our free browser for even more privacy.
+              - link "Download Browser" [ref=e72] [cursor=pointer]:
+                - /url: https://duckduckgo.com/mac?origin=funnel_home_website__hero
+                - text: Download Browser
+                - img [ref=e73]
+          - paragraph [ref=e77]: Trusted by tens of millions worldwide!
+        - generic [ref=e78]:
+          - heading "Learn more" [level=6] [ref=e79]
+          - link [ref=e80] [cursor=pointer]:
+            - /url: "#features"
+            - img [ref=e82]
+        - button "Customize" [ref=e85] [cursor=pointer]:
+          - img [ref=e86]
+          - generic [ref=e88]: Customize
+      - main [ref=e90]:
+        - generic [ref=e95]:
+          - generic [ref=e96]:
+            - img [ref=e97]
+            - heading "The browser that actively protects your personal information." [level=1] [ref=e107]:
+              - generic [ref=e108]: The browser that actively protects your personal information.
+          - generic [ref=e109]:
+            - link "Download DuckDuckGo for Mac" [ref=e111] [cursor=pointer]:
+              - /url: https://duckduckgo.com/mac?origin=funnel_home_website__details
+              - text: Download DuckDuckGo for Mac
+            - generic [ref=e119]:
+              - generic [ref=e120]:
+                - paragraph [ref=e122]: Desktop & Mobile Browser
+                - list [ref=e123]:
+                  - list [ref=e124]:
+                    - listitem [ref=e125]:
+                      - link "Mac" [ref=e126] [cursor=pointer]:
+                        - /url: https://duckduckgo.com/mac?origin=funnel_home_website__details
+                        - paragraph [ref=e127]: Mac
+                    - listitem [ref=e128]:
+                      - link "Windows" [ref=e129] [cursor=pointer]:
+                        - /url: https://duckduckgo.com/windows?origin=funnel_home_website__details
+                        - img [ref=e130]
+                        - paragraph [ref=e132]: Windows
+                  - list [ref=e133]:
+                    - listitem [ref=e134]:
+                      - link "iOS" [ref=e135] [cursor=pointer]:
+                        - /url: https://apps.apple.com/app/duckduckgo-privacy-browser/id663592361?platform=iphone&pt=866401&mt=8
+                        - img [ref=e136]
+                        - paragraph [ref=e138]: iOS
+                    - listitem [ref=e139]:
+                      - link "Android" [ref=e140] [cursor=pointer]:
+                        - /url: https://play.google.com/store/apps/details?id=com.duckduckgo.mobile.android&referrer=origin%3Dfunnel_home_website__details
+                        - img [ref=e141]
+                        - paragraph [ref=e143]: Android
+              - generic [ref=e144]:
+                - paragraph [ref=e146]: Desktop Browser Extension
+                - list [ref=e147]:
+                  - listitem [ref=e148]:
+                    - link "Chrome" [ref=e149] [cursor=pointer]:
+                      - /url: https://chrome.google.com/webstore/detail/duckduckgo-privacy-essent/bkdgflcldnnnapblkhphbgpggdiikppg
+                      - paragraph [ref=e150]: Chrome
+                  - listitem [ref=e151]:
+                    - link "Edge" [ref=e152] [cursor=pointer]:
+                      - /url: https://microsoftedge.microsoft.com/addons/detail/caoacbimdbbljakfhgikoodekdnlcgpk
+                      - paragraph [ref=e153]: Edge
+                  - list [ref=e154]:
+                    - listitem [ref=e155]:
+                      - link "Firefox" [ref=e156] [cursor=pointer]:
+                        - /url: https://addons.mozilla.org/en-US/firefox/addon/duckduckgo-for-firefox/
+                        - paragraph [ref=e157]: Firefox
+                    - listitem [ref=e158]:
+                      - link "Opera" [ref=e159] [cursor=pointer]:
+                        - /url: https://addons.opera.com/en/extensions/details/duckduckgo-for-opera-2/
+                        - paragraph [ref=e160]: Opera
+        - generic [ref=e166]:
+          - generic [ref=e168]:
+            - button "Protection Evade scams & data-hungry companies" [ref=e169] [cursor=pointer]:
+              - generic [ref=e176]:
+                - heading "Protection" [level=5] [ref=e177]
+                - paragraph [ref=e178]: Evade scams & data-hungry companies
+              - img [ref=e179]
+            - button "Privacy Block most ads & cookie pop-ups" [ref=e181] [cursor=pointer]:
+              - generic [ref=e188]:
+                - heading "Privacy" [level=5] [ref=e189]
+                - paragraph [ref=e190]: Block most ads & cookie pop-ups
+              - img [ref=e191]
+            - button "Peace of Mind Search & chat without being tracked" [ref=e193] [cursor=pointer]:
+              - generic [ref=e200]:
+                - heading "Peace of Mind" [level=5] [ref=e201]
+                - paragraph [ref=e202]: Search & chat without being tracked
+              - img [ref=e203]
+          - generic [ref=e205]:
+            - heading "See how DuckDuckGo compares." [level=2] [ref=e206]
+            - tablist [ref=e209]:
+              - tab "Chrome" [selected] [ref=e210] [cursor=pointer]:
+                - generic [ref=e211]: Chrome
+              - tab "Edge" [ref=e212] [cursor=pointer]:
+                - generic [ref=e213]: Edge
+              - tab "Safari" [ref=e214] [cursor=pointer]:
+                - generic [ref=e215]: Safari
+              - tab "Firefox" [ref=e216] [cursor=pointer]:
+                - generic [ref=e217]: Firefox
+              - tab "Brave" [ref=e218] [cursor=pointer]:
+                - generic [ref=e219]: Brave
+            - generic [ref=e220]:
+              - table [ref=e221]:
+                - rowgroup [ref=e222]:
+                  - row [ref=e223]:
+                    - columnheader [ref=e224]
+                    - columnheader [ref=e225]:
+                      - img [ref=e227]
+                    - columnheader [ref=e234]:
+                      - img [ref=e236]
+                - rowgroup [ref=e246]:
+                  - row "Search privately by default" [ref=e247]:
+                    - cell "Search privately by default" [ref=e248]:
+                      - generic [ref=e249]:
+                        - img [ref=e251]
+                        - paragraph [ref=e256]: Search privately by default
+                    - cell [ref=e257]
+                    - cell [ref=e259]
+                  - row "Chat privately with popular AI chatbots (optional)" [ref=e261]:
+                    - cell "Chat privately with popular AI chatbots (optional)" [ref=e262]:
+                      - generic [ref=e263]:
+                        - img [ref=e265]
+                        - paragraph [ref=e272]: Chat privately with popular AI chatbots (optional)
+                    - cell [ref=e273]
+                    - cell [ref=e275]
+                  - row "Blocks 3rd-party trackers from Facebook, Google, and others" [ref=e277]:
+                    - cell "Blocks 3rd-party trackers from Facebook, Google, and others" [ref=e278]:
+                      - generic [ref=e279]:
+                        - img [ref=e281]
+                        - paragraph [ref=e286]: Blocks 3rd-party trackers from Facebook, Google, and others
+                    - cell [ref=e287]
+                    - cell [ref=e289]
+                  - row "Blocks targeted ads" [ref=e291]:
+                    - cell "Blocks targeted ads" [ref=e292]:
+                      - generic [ref=e293]:
+                        - img [ref=e295]
+                        - paragraph [ref=e303]: Blocks targeted ads
+                    - cell [ref=e304]
+                    - cell [ref=e306]
+                  - row "Blocks cookie pop-ups" [ref=e308]:
+                    - cell "Blocks cookie pop-ups" [ref=e309]:
+                      - generic [ref=e310]:
+                        - img [ref=e312]
+                        - paragraph [ref=e320]: Blocks cookie pop-ups
+                    - cell [ref=e321]
+                    - cell [ref=e323]
+                  - row "Plays YouTube videos without targeted ads" [ref=e325]:
+                    - cell "Plays YouTube videos without targeted ads" [ref=e326]:
+                      - generic [ref=e327]:
+                        - img [ref=e329]
+                        - paragraph [ref=e334]: Plays YouTube videos without targeted ads
+                    - cell [ref=e335]
+                    - cell [ref=e337]
+                  - row "Securely manages passwords" [ref=e339]:
+                    - cell "Securely manages passwords" [ref=e340]:
+                      - generic [ref=e341]:
+                        - img [ref=e343]
+                        - paragraph [ref=e347]: Securely manages passwords
+                    - cell [ref=e348]
+                    - cell [ref=e350]
+                  - row "Blocks email trackers" [ref=e352]:
+                    - cell "Blocks email trackers" [ref=e353]:
+                      - generic [ref=e354]:
+                        - img [ref=e356]
+                        - paragraph [ref=e363]: Blocks email trackers
+                    - cell [ref=e364]
+                    - cell [ref=e366]
+                  - row "Deletes browsing data with one button" [ref=e368]:
+                    - cell "Deletes browsing data with one button" [ref=e369]:
+                      - generic [ref=e370]:
+                        - img [ref=e372]
+                        - paragraph [ref=e378]: Deletes browsing data with one button
+                    - cell [ref=e379]
+                    - cell [ref=e381]
+                  - row "Removes personal details from sites that sell them" [ref=e383]:
+                    - cell "Removes personal details from sites that sell them" [ref=e384]:
+                      - generic [ref=e385]:
+                        - img [ref=e387]
+                        - paragraph [ref=e395]: Removes personal details from sites that sell them
+                    - cell [ref=e396]
+                    - cell [ref=e398]
+                  - row "Helps restore your identity" [ref=e400]:
+                    - cell "Helps restore your identity" [ref=e401]:
+                      - generic [ref=e402]:
+                        - img [ref=e404]
+                        - paragraph [ref=e410]: Helps restore your identity
+                    - cell [ref=e411]
+                    - cell [ref=e413]
+                  - row "Protects your connection with a VPN" [ref=e415]:
+                    - cell "Protects your connection with a VPN" [ref=e416]:
+                      - generic [ref=e417]:
+                        - img [ref=e419]
+                        - paragraph [ref=e426]: Protects your connection with a VPN
+                    - cell [ref=e427]
+                    - cell [ref=e429]
+              - generic [ref=e431]:
+                - generic [ref=e432]:
+                  - generic [ref=e433]:
+                    - img [ref=e435]
+                    - paragraph [ref=e439]: Included
+                  - generic [ref=e440]:
+                    - img [ref=e442]
+                    - paragraph [ref=e446]: Limited
+                  - generic [ref=e447]:
+                    - img [ref=e449]
+                    - paragraph [ref=e453]: Paid
+                  - generic [ref=e454]:
+                    - img [ref=e456]
+                    - paragraph [ref=e460]: None
+                - paragraph [ref=e461]: Browser comparisons were made with default settings. Information is correct as of December 2025
+              - generic [ref=e462]:
+                - link "Download DuckDuckGo for Mac" [ref=e463] [cursor=pointer]:
+                  - /url: https://duckduckgo.com/mac?origin=funnel_home_website__details
+                  - img [ref=e465]
+                  - text: Download DuckDuckGo for Mac
+                - link "Compare More Protections" [ref=e467] [cursor=pointer]:
+                  - /url: /compare-privacy
+                  - img [ref=e469]
+                  - text: Compare More Protections
+        - generic [ref=e472]:
+          - generic [ref=e474]:
+            - generic [ref=e476]:
+              - text: Protection. Privacy. Peace of mind.
+              - text: Get the browser built for data protection, not data collection.
+            - generic [ref=e478]:
+              - paragraph [ref=e479]: The DuckDuckGo browser is available on
+              - generic [ref=e480]:
+                - link "Mac" [ref=e481] [cursor=pointer]:
+                  - /url: https://duckduckgo.com/mac?origin=funnel_home_website__details
+                  - img [ref=e483]
+                  - paragraph [ref=e486]: Mac
+                - link "Windows" [ref=e487] [cursor=pointer]:
+                  - /url: https://duckduckgo.com/windows?origin=funnel_home_website__details
+                  - img [ref=e489]
+                  - paragraph [ref=e491]: Windows
+                - link "iOS" [ref=e492] [cursor=pointer]:
+                  - /url: https://apps.apple.com/app/duckduckgo-privacy-browser/id663592361?platform=iphone&pt=866401&mt=8
+                  - img [ref=e494]
+                  - paragraph [ref=e496]: iOS
+                - link "Android" [ref=e497] [cursor=pointer]:
+                  - /url: https://play.google.com/store/apps/details?id=com.duckduckgo.mobile.android&referrer=origin%3Dfunnel_home_website__details
+                  - img [ref=e499]
+                  - paragraph [ref=e501]: Android
+          - generic [ref=e503]:
+            - generic [ref=e504]:
+              - generic [ref=e506]:
+                - heading "Take back control of your personal information." [level=2] [ref=e508]
+                - paragraph [ref=e509]: Hidden trackers lurk on 85% of popular websites. We actively block them by default, helping you evade hackers, scammers, and data-hungry companies.
+              - generic [ref=e510]:
+                - button "Goodbye Incognito mode, hello real privacy in every tab" [ref=e512] [cursor=pointer]:
+                  - heading "Goodbye Incognito mode, hello real privacy in every tab" [level=5] [ref=e513]
+                  - img [ref=e516]
+                - button "Block 3rd-party trackers from Google, Facebook, and others" [ref=e519] [cursor=pointer]:
+                  - heading "Block 3rd-party trackers from Google, Facebook, and others" [level=5] [ref=e520]
+                  - img [ref=e523]
+                - button "Delete all tabs, history, and browsing data in one click" [ref=e526] [cursor=pointer]:
+                  - heading "Delete all tabs, history, and browsing data in one click" [level=5] [ref=e527]
+                  - img [ref=e530]
+            - generic [ref=e532]:
+              - generic [ref=e534]:
+                - heading "Block most ads & cookie pop-ups for fewer interruptions." [level=2] [ref=e536]
+                - paragraph [ref=e537]: Our tracker blocking stops most ads before they even appear, letting you enjoy your favorite content with less hassle. We spot cookie pop-ups right away and, where possible, opt you out automatically, so you won’t even see them.
+              - generic [ref=e538]:
+                - button "Stop ads following you everywhere" [ref=e540] [cursor=pointer]:
+                  - heading "Stop ads following you everywhere" [level=5] [ref=e541]
+                  - img [ref=e544]
+                - button "Block annoying cookie pop-ups" [ref=e547] [cursor=pointer]:
+                  - heading "Block annoying cookie pop-ups" [level=5] [ref=e548]
+                  - img [ref=e551]
+                - button "Watch YouTube videos without targeted ads" [ref=e554] [cursor=pointer]:
+                  - heading "Watch YouTube videos without targeted ads" [level=5] [ref=e555]
+                  - img [ref=e558]
+            - generic [ref=e560]:
+              - generic [ref=e562]:
+                - heading "Data protection, not data collection." [level=2] [ref=e564]
+                - paragraph [ref=e565]: We believe the best way to protect your data is to stop it from being collected at all. We never track your searches, and our browsing protections help stop other companies from collecting your data.
+              - generic [ref=e566]:
+                - button "Search without being tracked" [ref=e568] [cursor=pointer]:
+                  - heading "Search without being tracked" [level=5] [ref=e569]
+                  - img [ref=e572]
+                - button "A simple, secure password manager" [ref=e575] [cursor=pointer]:
+                  - heading "A simple, secure password manager" [level=5] [ref=e576]
+                  - img [ref=e579]
+                - button "Chat privately with popular AI chatbots (optional)" [ref=e582] [cursor=pointer]:
+                  - heading "Chat privately with popular AI chatbots (optional)" [level=5] [ref=e583]
+                  - img [ref=e586]
+          - generic [ref=e588]:
+            - heading "Don’t just take our word for it." [level=2] [ref=e589]
+            - generic [ref=e591]:
+              - link "The Verge David Pierce" [ref=e593] [cursor=pointer]:
+                - /url: https://www.theverge.com/2023/6/22/23769084/duckduckgo-browser-windows-download
+                - img "The Verge" [ref=e1031]
+                - blockquote [ref=e594]:
+                  - text: “
+                  - paragraph [ref=e595]: a solid cross-platform browser that really can keep up with the Chromes and Edges of the world.”
+                - paragraph [ref=e597]: David Pierce
+              - link "Wired David Nield" [ref=e599] [cursor=pointer]:
+                - /url: https://www.wired.com/story/privacy-browsers-duckduckgo-ghostery-brave/
+                - img "Wired" [ref=e1033]
+                - blockquote [ref=e600]:
+                  - text: “
+                  - paragraph [ref=e601]: you're getting maximum protection with minimal effort.”
+                - paragraph [ref=e603]: David Nield
+              - link "Engadget Mariella Moon" [ref=e605] [cursor=pointer]:
+                - /url: https://www.engadget.com/duckduckgo-mac-browser-open-beta-092105957.html
+                - img "Engadget" [ref=e1035]
+                - blockquote [ref=e606]:
+                  - text: “
+                  - paragraph [ref=e607]: easy and quick to import passwords and bookmarks from other browsers like Chrome.”
+                - paragraph [ref=e609]: Mariella Moon
+              - link "CNET Zachary McAuliffe" [ref=e611] [cursor=pointer]:
+                - /url: https://www.cnet.com/tech/services-and-software/five-reasons-you-should-use-duckduckgo-instead-of-google/
+                - img "CNET" [ref=e1037]
+                - blockquote [ref=e612]:
+                  - text: “
+                  - paragraph [ref=e613]: frees up bandwidth and lets websites load faster.”
+                - paragraph [ref=e615]: Zachary McAuliffe
+              - link "TechRadar Desire Athow" [ref=e617] [cursor=pointer]:
+                - /url: https://www.techradar.com/pro/duckduckgo-private-browser
+                - img "TechRadar" [ref=e1039]
+                - blockquote [ref=e618]:
+                  - text: “
+                  - paragraph [ref=e619]: DuckDuckGo is a must-try”
+                - paragraph [ref=e621]: Desire Athow
+              - link "Apple App Store App Store Review" [ref=e623] [cursor=pointer]:
+                - /url: https://apps.apple.com/us/app/duckduckgo-private-browser/id663592361?see-all=reviews
+                - img "Apple App Store" [ref=e1040]
+                - blockquote [ref=e624]:
+                  - text: “
+                  - paragraph [ref=e625]: the most intuitive, well laid out, and quick browser I've used.”
+                - generic [ref=e626]:
+                  - img [ref=e627]
+                  - paragraph [ref=e634]: App Store Review
+              - link "Apple App Store App Store Review" [ref=e636] [cursor=pointer]:
+                - /url: https://apps.apple.com/us/app/duckduckgo-private-browser/id663592361?see-all=reviews
+                - img "Apple App Store" [ref=e1041]
+                - blockquote [ref=e637]:
+                  - text: “
+                  - paragraph [ref=e638]: absolutely love this browser, and cannot imagine using any other again.”
+                - generic [ref=e639]:
+                  - img [ref=e640]
+                  - paragraph [ref=e647]: App Store Review
+              - link "Apple App Store App Store Review" [ref=e649] [cursor=pointer]:
+                - /url: https://apps.apple.com/us/app/duckduckgo-private-browser/id663592361?see-all=reviews
+                - img "Apple App Store" [ref=e1042]
+                - blockquote [ref=e650]:
+                  - text: “
+                  - paragraph [ref=e651]: I find it faster than Safari, Chrome, and Firefox, and I feel way more protected.”
+                - generic [ref=e652]:
+                  - img [ref=e653]
+                  - paragraph [ref=e660]: App Store Review
+              - link "Google Play Store Google Play Review" [ref=e662] [cursor=pointer]:
+                - /url: https://play.google.com/store/apps/details?id=com.duckduckgo.mobile.android&referrer=origin%3Dfunnel_home_website__details
+                - img "Google Play Store" [ref=e1043]
+                - blockquote [ref=e663]:
+                  - text: “
+                  - paragraph [ref=e664]: Gives me just the peace of mind that I need.”
+                - generic [ref=e665]:
+                  - img [ref=e666]
+                  - paragraph [ref=e673]: Google Play Review
+              - link "Google Play Store Google Play Review" [ref=e675] [cursor=pointer]:
+                - /url: https://play.google.com/store/apps/details?id=com.duckduckgo.mobile.android&referrer=origin%3Dfunnel_home_website__details
+                - img "Google Play Store" [ref=e1044]
+                - blockquote [ref=e676]:
+                  - text: “
+                  - paragraph [ref=e677]: it keeps my personal and browsing data away from the big tech companies.”
+                - generic [ref=e678]:
+                  - img [ref=e679]
+                  - paragraph [ref=e686]: Google Play Review
+              - link "Google Play Store Google Play Review" [ref=e688] [cursor=pointer]:
+                - /url: https://play.google.com/store/apps/details?id=com.duckduckgo.mobile.android&referrer=origin%3Dfunnel_home_website__details
+                - img "Google Play Store" [ref=e1045]
+                - blockquote [ref=e689]:
+                  - text: “
+                  - paragraph [ref=e690]: Pretty much all you could ask for in a browser.”
+                - generic [ref=e691]:
+                  - img [ref=e692]
+                  - paragraph [ref=e699]: Google Play Review
+              - link "The Verge David Pierce" [ref=e701] [cursor=pointer]:
+                - /url: https://www.theverge.com/2023/6/22/23769084/duckduckgo-browser-windows-download
+                - img "The Verge" [ref=e1047]
+                - blockquote [ref=e702]:
+                  - text: “
+                  - paragraph [ref=e703]: a solid cross-platform browser that really can keep up with the Chromes and Edges of the world.”
+                - paragraph [ref=e705]: David Pierce
+              - link "Wired David Nield" [ref=e707] [cursor=pointer]:
+                - /url: https://www.wired.com/story/privacy-browsers-duckduckgo-ghostery-brave/
+                - img "Wired" [ref=e1049]
+                - blockquote [ref=e708]:
+                  - text: “
+                  - paragraph [ref=e709]: you're getting maximum protection with minimal effort.”
+                - paragraph [ref=e711]: David Nield
+              - link "Engadget Mariella Moon" [ref=e713] [cursor=pointer]:
+                - /url: https://www.engadget.com/duckduckgo-mac-browser-open-beta-092105957.html
+                - img "Engadget" [ref=e1051]
+                - blockquote [ref=e714]:
+                  - text: “
+                  - paragraph [ref=e715]: easy and quick to import passwords and bookmarks from other browsers like Chrome.”
+                - paragraph [ref=e717]: Mariella Moon
+              - link "CNET Zachary McAuliffe" [ref=e719] [cursor=pointer]:
+                - /url: https://www.cnet.com/tech/services-and-software/five-reasons-you-should-use-duckduckgo-instead-of-google/
+                - img "CNET" [ref=e1053]
+                - blockquote [ref=e720]:
+                  - text: “
+                  - paragraph [ref=e721]: frees up bandwidth and lets websites load faster.”
+                - paragraph [ref=e723]: Zachary McAuliffe
+              - link "TechRadar Desire Athow" [ref=e725] [cursor=pointer]:
+                - /url: https://www.techradar.com/pro/duckduckgo-private-browser
+                - img "TechRadar" [ref=e1055]
+                - blockquote [ref=e726]:
+                  - text: “
+                  - paragraph [ref=e727]: DuckDuckGo is a must-try”
+                - paragraph [ref=e729]: Desire Athow
+              - link "Apple App Store App Store Review" [ref=e731] [cursor=pointer]:
+                - /url: https://apps.apple.com/us/app/duckduckgo-private-browser/id663592361?see-all=reviews
+                - img "Apple App Store" [ref=e1056]
+                - blockquote [ref=e732]:
+                  - text: “
+                  - paragraph [ref=e733]: the most intuitive, well laid out, and quick browser I've used.”
+                - generic [ref=e734]:
+                  - img [ref=e735]
+                  - paragraph [ref=e742]: App Store Review
+              - link "Apple App Store App Store Review" [ref=e744] [cursor=pointer]:
+                - /url: https://apps.apple.com/us/app/duckduckgo-private-browser/id663592361?see-all=reviews
+                - img "Apple App Store" [ref=e1057]
+                - blockquote [ref=e745]:
+                  - text: “
+                  - paragraph [ref=e746]: absolutely love this browser, and cannot imagine using any other again.”
+                - generic [ref=e747]:
+                  - img [ref=e748]
+                  - paragraph [ref=e755]: App Store Review
+              - link "Apple App Store App Store Review" [ref=e757] [cursor=pointer]:
+                - /url: https://apps.apple.com/us/app/duckduckgo-private-browser/id663592361?see-all=reviews
+                - img "Apple App Store" [ref=e1058]
+                - blockquote [ref=e758]:
+                  - text: “
+                  - paragraph [ref=e759]: I find it faster than Safari, Chrome, and Firefox, and I feel way more protected.”
+                - generic [ref=e760]:
+                  - img [ref=e761]
+                  - paragraph [ref=e768]: App Store Review
+              - link "Google Play Store Google Play Review" [ref=e770] [cursor=pointer]:
+                - /url: https://play.google.com/store/apps/details?id=com.duckduckgo.mobile.android&referrer=origin%3Dfunnel_home_website__details
+                - img "Google Play Store" [ref=e1059]
+                - blockquote [ref=e771]:
+                  - text: “
+                  - paragraph [ref=e772]: Gives me just the peace of mind that I need.”
+                - generic [ref=e773]:
+                  - img [ref=e774]
+                  - paragraph [ref=e781]: Google Play Review
+              - link "Google Play Store Google Play Review" [ref=e783] [cursor=pointer]:
+                - /url: https://play.google.com/store/apps/details?id=com.duckduckgo.mobile.android&referrer=origin%3Dfunnel_home_website__details
+                - img "Google Play Store" [ref=e1060]
+                - blockquote [ref=e784]:
+                  - text: “
+                  - paragraph [ref=e785]: it keeps my personal and browsing data away from the big tech companies.”
+                - generic [ref=e786]:
+                  - img [ref=e787]
+                  - paragraph [ref=e794]: Google Play Review
+              - link "Google Play Store Google Play Review" [ref=e796] [cursor=pointer]:
+                - /url: https://play.google.com/store/apps/details?id=com.duckduckgo.mobile.android&referrer=origin%3Dfunnel_home_website__details
+                - img "Google Play Store" [ref=e1061]
+                - blockquote [ref=e797]:
+                  - text: “
+                  - paragraph [ref=e798]: Pretty much all you could ask for in a browser.”
+                - generic [ref=e799]:
+                  - img [ref=e800]
+                  - paragraph [ref=e807]: Google Play Review
+          - generic [ref=e810]:
+            - generic [ref=e813]:
+              - generic [ref=e814]:
+                - heading "Trusted by tens of millions worldwide!" [level=3] [ref=e815]
+                - list [ref=e816]:
+                  - listitem [ref=e817]:
+                    - generic [ref=e818]:
+                      - strong [ref=e819]: 100%
+                      - paragraph [ref=e820]: Free
+                  - listitem [ref=e821]:
+                    - generic [ref=e822]:
+                      - strong [ref=e823]: 3 Billion
+                      - paragraph [ref=e824]: Monthly Searches
+                  - listitem [ref=e825]:
+                    - generic [ref=e826]:
+                      - strong [ref=e827]: 9 Million
+                      - paragraph [ref=e828]: Monthly Downloads
+              - generic [ref=e830]:
+                - generic [ref=e831]:
+                  - paragraph [ref=e832]: Get our free browser today!
+                  - link "Download DuckDuckGo Browser" [ref=e833] [cursor=pointer]:
+                    - /url: https://duckduckgo.com/mac?origin=funnel_home_website__details
+                    - img [ref=e835]
+                    - text: Download DuckDuckGo Browser
+                - generic [ref=e837]:
+                  - generic [ref=e838]:
+                    - link "Download DuckDuckGo on the App Store" [ref=e839] [cursor=pointer]:
+                      - /url: https://apps.apple.com/app/duckduckgo-privacy-browser/id663592361?platform=iphone&ct=home-atb-home&pt=866401&mt=8
+                      - img [ref=e840]
+                    - generic [ref=e843]:
+                      - img "stars" [ref=e844]
+                      - img "stars" [ref=e846]
+                      - img "stars" [ref=e848]
+                      - img "stars" [ref=e850]
+                      - img "stars" [ref=e852]
+                      - generic [ref=e854]: "4.8"
+                    - paragraph [ref=e855]: 2.9 million ratings
+                  - generic [ref=e856]:
+                    - link "Download DuckDuckGo on Google Play" [ref=e857] [cursor=pointer]:
+                      - /url: https://play.google.com/store/apps/details?id=com.duckduckgo.mobile.android&referrer=utm_campaign%3Dhome-atb-home%26origin%3Dfunnel_home_website__details
+                      - img [ref=e858]
+                    - generic [ref=e866]:
+                      - img "stars" [ref=e867]
+                      - img "stars" [ref=e869]
+                      - img "stars" [ref=e871]
+                      - img "stars" [ref=e873]
+                      - img "stars" [ref=e875]
+                      - generic [ref=e877]: "4.7"
+                    - paragraph [ref=e878]: 2.3 million reviews
+            - generic [ref=e879]:
+              - heading "Still have questions?" [level=2] [ref=e881]
+              - generic [ref=e885]:
+                - generic [ref=e886]:
+                  - heading "What is DuckDuckGo?" [level=3] [ref=e887]:
+                    - button "What is DuckDuckGo?" [expanded] [ref=e888]:
+                      - generic [ref=e889]: What is DuckDuckGo?
+                      - img [ref=e890]
+                  - region "What is DuckDuckGo?" [ref=e892]:
+                    - paragraph [ref=e893]:
+                      - text: At DuckDuckGo, we believe the best way to protect your personal information from hackers, scammers, and privacy-invasive companies is to stop it from being collected at all. That's why millions of people
+                      - link "choose DuckDuckGo over Chrome and other browsers" [ref=e894] [cursor=pointer]:
+                        - /url: https://duckduckgo.com/compare-privacy
+                      - text: to search and browse online. Our built-in search engine is like Google but never tracks your searches. And our browsing protections, such as ad tracker blocking and cookie blocking, help stop other companies from collecting your data. Oh, and our browser is free — we make money from
+                      - link "privacy-respecting search ads" [ref=e895] [cursor=pointer]:
+                        - /url: https://duckduckgo.com/duckduckgo-help-pages/company/how-duckduckgo-makes-money/
+                      - text: ", not by exploiting your data. Take back control of your personal information with the browser designed for data protection, not data collection."
+                      - link "Learn more" [ref=e896] [cursor=pointer]:
+                        - /url: https://duckduckgo.com/duckduckgo-help-pages/company/
+                - heading "How does DuckDuckGo protect my privacy?" [level=3] [ref=e898]:
+                  - button "How does DuckDuckGo protect my privacy?" [ref=e899] [cursor=pointer]:
+                    - generic [ref=e900]: How does DuckDuckGo protect my privacy?
+                    - img [ref=e901]
+                - heading "Does DuckDuckGo block all trackers on websites I visit?" [level=3] [ref=e904]:
+                  - button "Does DuckDuckGo block all trackers on websites I visit?" [ref=e905] [cursor=pointer]:
+                    - generic [ref=e906]: Does DuckDuckGo block all trackers on websites I visit?
+                    - img [ref=e907]
+                - heading "How many people use DuckDuckGo?" [level=3] [ref=e910]:
+                  - button "How many people use DuckDuckGo?" [ref=e911] [cursor=pointer]:
+                    - generic [ref=e912]: How many people use DuckDuckGo?
+                    - img [ref=e913]
+                - heading "How does DuckDuckGo make money?" [level=3] [ref=e916]:
+                  - button "How does DuckDuckGo make money?" [ref=e917] [cursor=pointer]:
+                    - generic [ref=e918]: How does DuckDuckGo make money?
+                    - img [ref=e919]
+                - heading "Why use DuckDuckGo instead of Google?" [level=3] [ref=e922]:
+                  - button "Why use DuckDuckGo instead of Google?" [ref=e923] [cursor=pointer]:
+                    - generic [ref=e924]: Why use DuckDuckGo instead of Google?
+                    - img [ref=e925]
+                - heading "Is Incognito Mode private?" [level=3] [ref=e928]:
+                  - button "Is Incognito Mode private?" [ref=e929] [cursor=pointer]:
+                    - generic [ref=e930]: Is Incognito Mode private?
+                    - img [ref=e931]
+                - heading "How do DuckDuckGo Search results compare to Google's?" [level=3] [ref=e934]:
+                  - button "How do DuckDuckGo Search results compare to Google's?" [ref=e935] [cursor=pointer]:
+                    - generic [ref=e936]: How do DuckDuckGo Search results compare to Google's?
+                    - img [ref=e937]
+                - heading "Is DuckDuckGo owned by Google or any other entity?" [level=3] [ref=e940]:
+                  - button "Is DuckDuckGo owned by Google or any other entity?" [ref=e941] [cursor=pointer]:
+                    - generic [ref=e942]: Is DuckDuckGo owned by Google or any other entity?
+                    - img [ref=e943]
+            - generic [ref=e946]:
+              - generic [ref=e950]:
+                - navigation [ref=e951]:
+                  - generic [ref=e952]:
+                    - heading "Learn More" [level=2] [ref=e953]
+                    - list [ref=e954]:
+                      - listitem [ref=e955]:
+                        - paragraph [ref=e956]:
+                          - link "About DuckDuckGo" [ref=e957] [cursor=pointer]:
+                            - /url: /about
+                      - listitem [ref=e958]:
+                        - paragraph [ref=e959]:
+                          - link "About Our Browser" [ref=e960] [cursor=pointer]:
+                            - /url: /app?origin=funnel_home_website__details
+                      - listitem [ref=e961]:
+                        - paragraph [ref=e962]:
+                          - link "DuckDuckGo Subscription" [ref=e963] [cursor=pointer]:
+                            - /url: https://duckduckgo.com/pro?origin=funnel_home_website__details
+                      - listitem [ref=e964]:
+                        - paragraph [ref=e965]:
+                          - link "What’s New" [ref=e966] [cursor=pointer]:
+                            - /url: /updates
+                      - listitem [ref=e967]:
+                        - paragraph [ref=e968]:
+                          - link "Compare Privacy" [ref=e969] [cursor=pointer]:
+                            - /url: /compare-privacy
+                      - listitem [ref=e970]:
+                        - paragraph [ref=e971]:
+                          - link "Blog" [ref=e972] [cursor=pointer]:
+                            - /url: https://spreadprivacy.com
+                      - listitem [ref=e973]:
+                        - paragraph [ref=e974]:
+                          - link "Newsletter" [ref=e975] [cursor=pointer]:
+                            - /url: /newsletter
+                      - listitem [ref=e976]:
+                        - paragraph [ref=e977]:
+                          - link "Podcast" [ref=e978] [cursor=pointer]:
+                            - /url: https://insideduckduckgo.substack.com/?showWelcome=true
+                        - generic [ref=e979]: NEW
+                  - generic [ref=e980]:
+                    - heading "Other Resources" [level=2] [ref=e981]
+                    - list [ref=e982]:
+                      - listitem [ref=e983]:
+                        - paragraph [ref=e984]:
+                          - link "Help" [ref=e985] [cursor=pointer]:
+                            - /url: https://duckduckgo.com/duckduckgo-help-pages
+                      - listitem [ref=e986]:
+                        - paragraph [ref=e987]:
+                          - link "Community" [ref=e988] [cursor=pointer]:
+                            - /url: https://www.reddit.com/r/duckduckgo/
+                      - listitem [ref=e989]:
+                        - paragraph [ref=e990]:
+                          - link "Careers" [ref=e991] [cursor=pointer]:
+                            - /url: /hiring
+                      - listitem [ref=e992]:
+                        - paragraph [ref=e993]:
+                          - link "Privacy Policy" [ref=e994] [cursor=pointer]:
+                            - /url: /privacy
+                      - listitem [ref=e995]:
+                        - paragraph [ref=e996]:
+                          - link "Terms of Service" [ref=e997] [cursor=pointer]:
+                            - /url: /terms
+                      - listitem [ref=e998]:
+                        - paragraph [ref=e999]:
+                          - link "Press Kit" [ref=e1000] [cursor=pointer]:
+                            - /url: /press
+                      - listitem [ref=e1001]:
+                        - paragraph [ref=e1002]:
+                          - link "Advertise on Search" [ref=e1003] [cursor=pointer]:
+                            - /url: https://duckduckgo.com/duckduckgo-help-pages/company/advertise-on-duckduckgo-search
+                - generic [ref=e1004]:
+                  - heading "About DuckDuckGo" [level=2] [ref=e1005]
+                  - paragraph [ref=e1007]:
+                    - text: At DuckDuckGo, we believe the best way to protect your personal information from hackers, scammers, and privacy-invasive companies is to stop it from being collected at all. That's why millions of people
+                    - link "choose DuckDuckGo over Chrome and other browsers" [ref=e1008] [cursor=pointer]:
+                      - /url: https://duckduckgo.com/compare-privacy
+                    - text: to search and browse online. Our built-in search engine is like Google but never tracks your searches. And our browsing protections, such as ad tracker blocking and cookie blocking, help stop other companies from collecting your data. Oh, and our browser is free — we make money from
+                    - link "privacy-respecting search ads" [ref=e1009] [cursor=pointer]:
+                      - /url: https://duckduckgo.com/duckduckgo-help-pages/company/how-duckduckgo-makes-money
+                    - text: ", not by exploiting your data. Take back control of your personal information with the browser designed for data protection, not data collection. Available to download on"
+                    - link "Mac" [ref=e1010] [cursor=pointer]:
+                      - /url: https://duckduckgo.com/mac?origin=funnel_home_website__details
+                    - text: ","
+                    - link "Windows" [ref=e1011] [cursor=pointer]:
+                      - /url: https://duckduckgo.com/windows?origin=funnel_home_website__details
+                    - text: ","
+                    - link "iOS" [ref=e1012] [cursor=pointer]:
+                      - /url: https://apps.apple.com/app/duckduckgo-privacy-browser/id663592361?platform=iphone
+                    - text: ", and"
+                    - link "Android" [ref=e1013] [cursor=pointer]:
+                      - /url: https://play.google.com/store/apps/details?id=com.duckduckgo.mobile.android&referrer=origin%3Dfunnel_home_website__details
+                    - text: .
+              - generic [ref=e1017]:
+                - paragraph [ref=e1019]:
+                  - text: © 2026
+                  - link "DuckDuckGo" [ref=e1020] [cursor=pointer]:
+                    - /url: https://duckduckgo.com
+                - paragraph [ref=e1022]: Protection. Privacy. Peace of mind.
+  - alert [ref=e1023]

@@ -1,0 +1,362 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - list [ref=e3]:
+      - listitem [ref=e4]:
+        - strong [ref=e5]: Neon Vagabond
+      - listitem [ref=e6]:
+        - link "Sitemap" [ref=e7] [cursor=pointer]:
+          - /url: /index.html
+      - listitem [ref=e8]:
+        - link "Index" [ref=e9] [cursor=pointer]:
+          - /url: /theindex.html
+      - listitem [ref=e10]:
+        - link "About the Author" [ref=e11] [cursor=pointer]:
+          - /url: /bio.html
+      - listitem [ref=e12]:
+        - link "Mirrors" [ref=e13] [cursor=pointer]:
+          - /url: /mirrors/index.html
+      - listitem [ref=e14]:
+        - link "Kiwix Archive" [ref=e15] [cursor=pointer]:
+          - /url: https://wiki.neonvagabond.xyz
+  - main [ref=e16]:
+    - heading "Neon Vagabond" [level=1] [ref=e18]
+    - article [ref=e19]:
+      - generic [ref=e21]:
+        - heading "Neon Vagabond" [level=2] [ref=e22]
+        - generic [ref=e23]:
+          - generic [ref=e24]:
+            - heading "⚠️ UNRELIABLE PROPHECIES WARNING ⚠️" [level=2] [ref=e25]
+            - paragraph [ref=e26]: THIS PROPHET'S FORETELLING MAY OR MAY NOT BE ACCURATE. NO REFUNDS WILL BE OFFERED FOR INACCURATE PROPHECIES.
+            - paragraph [ref=e27]: WOULD YOU DESTROY A BETTER WORLD TO SAVE THIS ONE?
+            - paragraph [ref=e28]: TO GO STILL FURTHER ... IN THE MOVEMENT OF THE MARKET ... FOR PERHAPS THE FLOWS ARE NOT YET DETERRITORIALIZED ENOUGH, NOT DECODED ENOUGH ... NOT TO WITHDRAW FROM THE PROCESS, BUT TO GO FURTHER, TO "ACCELERATE THE PROCESS" ... THE TRUTH IS THAT WE HAVEN'T SEEN ANYTHING YET.
+            - paragraph [ref=e29]: I SWEAR BY MY LIFE AND MY LOVE OF IT THAT I WILL NEVER LIVE FOR THE SAKE OF ANOTHER MAN, NOR ASK ANOTHER MAN TO LIVE FOR MINE.
+            - paragraph [ref=e30]: EVERY MAN IS FREE TO DO THAT WHICH HE WILLS, PROVIDED HE INFRINGES NOT THE EQUAL LIBERTY OF ANY OTHER MAN.
+            - paragraph [ref=e31]: IN ITS COLDER VARIANTS, WHICH ARE THOSE THAT WIN OUT, ACCELERATIONISM TENDS TO LAUGH.
+            - paragraph [ref=e32]: WE WILL ENJOY OUR ALIENATION
+            - paragraph [ref=e33]: DARKLY • AESTHETICIZE • WHAT'S • COMING
+          - generic [ref=e34]:
+            - generic [ref=e35]:
+              - heading "Other Blogs/Places I Like" [level=3] [ref=e36]
+              - list [ref=e38]:
+                - listitem [ref=e39]:
+                  - text: ▸
+                  - link "Alice Maz" [ref=e40] [cursor=pointer]:
+                    - /url: https://substack.com/@alicemaz
+                - listitem [ref=e41]:
+                  - text: ▸
+                  - link "Applied Language" [ref=e42] [cursor=pointer]:
+                    - /url: https://applied-langua.ge/posts/
+                - listitem [ref=e43]:
+                  - text: ▸
+                  - link "Better Motherfucking Website" [ref=e44] [cursor=pointer]:
+                    - /url: http://bettermotherfuckingwebsite.com/
+                - listitem [ref=e45]:
+                  - text: ▸
+                  - link "BlueShifted" [ref=e46] [cursor=pointer]:
+                    - /url: https://blueshifted.net/
+                - listitem [ref=e47]:
+                  - text: ▸
+                  - link "Casey Muratori's Blog" [ref=e48] [cursor=pointer]:
+                    - /url: https://caseymuratori.com/
+                - listitem [ref=e49]:
+                  - text: ▸
+                  - link "Charlie Stross's Diary" [ref=e50] [cursor=pointer]:
+                    - /url: https://www.antipope.org/charlie/
+                - listitem [ref=e51]:
+                  - text: ▸
+                  - link "Citation Needed by Molly White" [ref=e52] [cursor=pointer]:
+                    - /url: https://www.citationneeded.news/
+                - listitem [ref=e53]:
+                  - text: ▸
+                  - link "Cory Doctorow's Pluralistic" [ref=e54] [cursor=pointer]:
+                    - /url: https://pluralistic.net/
+                - listitem [ref=e55]:
+                  - text: ▸
+                  - link "Cyberfeminism Index" [ref=e56] [cursor=pointer]:
+                    - /url: https://cyberfeminismindex.com/
+                - listitem [ref=e57]:
+                  - text: ▸
+                  - link "Cybernetic culture research unit" [ref=e58] [cursor=pointer]:
+                    - /url: http://www.ccru.net/index.htm
+                - listitem [ref=e59]:
+                  - text: ▸
+                  - link "Dan Luu" [ref=e60] [cursor=pointer]:
+                    - /url: https://danluu.com/
+                - listitem [ref=e61]:
+                  - text: ▸
+                  - link "DreamSongs" [ref=e62] [cursor=pointer]:
+                    - /url: https://www.dreamsongs.com/
+                - listitem [ref=e63]:
+                  - text: ▸
+                  - link "Erin in the Morning" [ref=e64] [cursor=pointer]:
+                    - /url: https://www.erininthemorning.com/
+                - listitem [ref=e65]:
+                  - text: ▸
+                  - link "Gold Machine" [ref=e66] [cursor=pointer]:
+                    - /url: https://golmac.org/
+                - listitem [ref=e67]:
+                  - text: ▸
+                  - link "Human Iterations" [ref=e68] [cursor=pointer]:
+                    - /url: https://humaniterations.net/
+                - listitem [ref=e69]:
+                  - text: ▸
+                  - link "Hyperstition AbstractDynamics" [ref=e70] [cursor=pointer]:
+                    - /url: http://hyperstition.abstractdynamics.org/
+                - listitem [ref=e71]:
+                  - text: ▸
+                  - link "Irreal" [ref=e72] [cursor=pointer]:
+                    - /url: https://irreal.org/blog/
+                - listitem [ref=e73]:
+                  - text: ▸
+                  - link "Julia Serano" [ref=e74] [cursor=pointer]:
+                    - /url: https://medium.com/@juliaserano
+                - listitem [ref=e75]:
+                  - text: ▸
+                  - link "k-punk" [ref=e76] [cursor=pointer]:
+                    - /url: http://k-punk.abstractdynamics.org/
+                - listitem [ref=e77]:
+                  - text: ▸
+                  - link "Karthinks" [ref=e78] [cursor=pointer]:
+                    - /url: https://karthinks.com/
+                - listitem [ref=e79]:
+                  - text: ▸
+                  - link "Steve Klabnik" [ref=e80] [cursor=pointer]:
+                    - /url: https://steveklabnik.com/writing/
+                - listitem [ref=e81]:
+                  - text: ▸
+                  - link "Laboria Cuboniks" [ref=e82] [cursor=pointer]:
+                    - /url: https://laboriacuboniks.net/
+                - listitem [ref=e83]:
+                  - text: ▸
+                  - link "Libertarian Labyrinth" [ref=e84] [cursor=pointer]:
+                    - /url: https://www.libertarian-labyrinth.org/
+                - listitem [ref=e85]:
+                  - text: ▸
+                  - link "Library of Babel" [ref=e86] [cursor=pointer]:
+                    - /url: https://libraryofbabel.app/
+                  - text: (see my mirror of the short story in plain readable HTML
+                  - link "here" [ref=e87] [cursor=pointer]:
+                    - /url: id:9A3A24CF-3F81-4344-925D-8537CA000560
+                  - text: )
+                - listitem [ref=e88]:
+                  - text: ▸
+                  - link "Loper OS" [ref=e89] [cursor=pointer]:
+                    - /url: https://www.loper-os.org/
+                - listitem [ref=e90]:
+                  - text: ▸
+                  - link "public voit" [ref=e91] [cursor=pointer]:
+                    - /url: https://karl-voit.at/
+                - listitem [ref=e92]:
+                  - text: ▸
+                  - link "sean goedecke" [ref=e93] [cursor=pointer]:
+                    - /url: https://www.seangoedecke.com/
+                - listitem [ref=e94]:
+                  - text: ▸
+                  - link "Simon Willison's Blog" [ref=e95] [cursor=pointer]:
+                    - /url: https://simonwillison.net/
+                - listitem [ref=e96]:
+                  - text: ▸
+                  - link "Simulation of a Perfect Leftist" [ref=e97] [cursor=pointer]:
+                    - /url: https://www.goody2.ai/
+                - listitem [ref=e98]:
+                  - text: ▸
+                  - link "Splintering Bone Ashes" [ref=e99] [cursor=pointer]:
+                    - /url: https://splinteringboneashes.blogspot.com/
+                - listitem [ref=e100]:
+                  - text: ▸
+                  - link "TechDirt" [ref=e101] [cursor=pointer]:
+                    - /url: https://www.techdirt.com/
+                - listitem [ref=e102]:
+                  - text: ▸
+                  - link "The Digital Antiquarian" [ref=e103] [cursor=pointer]:
+                    - /url: https://www.filfre.net/
+                - listitem [ref=e104]:
+                  - text: ▸
+                  - link "The Evil Skeleton" [ref=e105] [cursor=pointer]:
+                    - /url: https://theevilskeleton.gitlab.io/
+                - listitem [ref=e106]:
+                  - text: ▸
+                  - link "Urbanomic" [ref=e107] [cursor=pointer]:
+                    - /url: https://www.urbanomic.com/
+                - listitem [ref=e108]:
+                  - text: ▸
+                  - link "Xah Lee" [ref=e109] [cursor=pointer]:
+                    - /url: https://xahlee.info/
+                - listitem [ref=e110]:
+                  - text: ▸
+                  - link "Xenogothic" [ref=e111] [cursor=pointer]:
+                    - /url: https://xenogothic.com/
+            - generic [ref=e112]:
+              - heading "Music" [level=3] [ref=e113]
+              - generic [ref=e114]:
+                - generic [ref=e115]:
+                  - heading "Favorite bands:" [level=4] [ref=e116]
+                  - list [ref=e118]:
+                    - listitem [ref=e119]: ▸ Gunship
+                    - listitem [ref=e120]: ▸ TOOL
+                    - listitem [ref=e121]: ▸ Against Me!
+                    - listitem [ref=e122]: ▸ Bad Religion
+                    - listitem [ref=e123]: ▸ System of a Down
+                    - listitem [ref=e124]: ▸ A Perfect Circle
+                - generic [ref=e125]:
+                  - heading "Favorite album:" [level=4] [ref=e126]
+                  - iframe [ref=e128]: <a href="https://gunshipmusic.bandcamp.com/album/dark-all-day">Dark All Day by GUNSHIP</a>:
+                    - generic [ref=f1e2]:
+                      - generic [ref=f1e3]:
+                        - link [ref=f1e4] [cursor=pointer]:
+                          - /url: https://gunshipmusic.bandcamp.com/album/dark-all-day?from=embed
+                        - link [ref=f1e8] [cursor=pointer]:
+                          - /url: https://gunshipmusic.bandcamp.com/album/dark-all-day?from=embed
+                      - generic [ref=f1e10]:
+                        - generic [ref=f1e12]:
+                          - link "Dark All Day" [ref=f1e14] [cursor=pointer]:
+                            - /url: https://gunshipmusic.bandcamp.com/album/dark-all-day?from=embed
+                          - generic [ref=f1e15]:
+                            - link "buy" [ref=f1e17] [cursor=pointer]:
+                              - /url: https://gunshipmusic.bandcamp.com/album/dark-all-day?action=buy&from=embed
+                            - link "share" [ref=f1e19] [cursor=pointer]:
+                              - /url: https://gunshipmusic.bandcamp.com/album/dark-all-day?action=share&from=embed
+                          - text: by
+                          - generic [ref=f1e20]:
+                            - text: from
+                            - generic [ref=f1e21]: by GUNSHIP
+                          - generic [ref=f1e22]:
+                            - generic [ref=f1e23]:
+                              - generic [ref=f1e24]: "2."
+                              - generic [ref=f1e25]: Dark All Day (feat. Tim Cappello & Indiana)
+                            - generic [ref=f1e26]:
+                              - generic [ref=f1e27]: 00:00
+                              - generic [ref=f1e28]: / 05:27
+                        - text: /
+            - generic [ref=e129]:
+              - heading "If you like what I write, donate to…" [level=3] [ref=e130]
+              - list [ref=e132]:
+                - listitem [ref=e133]:
+                  - text: ▸
+                  - link "The Internet Archive" [ref=e134] [cursor=pointer]:
+                    - /url: https://archive.org/
+                - listitem [ref=e135]:
+                  - text: ▸
+                  - link "Wikipedia" [ref=e136] [cursor=pointer]:
+                    - /url: https://www.wikipedia.org/
+                - listitem [ref=e137]:
+                  - text: ▸
+                  - link "The Electronic Frontier Foundation" [ref=e138] [cursor=pointer]:
+                    - /url: https://www.eff.org/
+                - listitem [ref=e139]:
+                  - text: ▸
+                  - link "The Software Freedom Conservancy" [ref=e140] [cursor=pointer]:
+                    - /url: https://sfconservancy.org/
+                - listitem [ref=e141]:
+                  - text: ▸
+                  - link "Trans Lifeline" [ref=e142] [cursor=pointer]:
+                    - /url: https://translifeline.org/
+                - listitem [ref=e143]:
+                  - text: ▸
+                  - link "Planned Parenthood" [ref=e144] [cursor=pointer]:
+                    - /url: https://www.plannedparenthood.org/get-involved/other-ways-give
+          - generic [ref=e145]:
+            - heading "Index" [level=3] [ref=e146]
+            - generic [ref=e147]:
+              - paragraph [ref=e148]:
+                - text: "To briefly explain the structure of this blog: this is a nearly direct export of my Zettelkasten knowledge system. I call the hypertext nodes here"
+                - strong [ref=e149]: thoughts
+                - text: instead of "posts," because they can be changed, rewritten, and edited over time — to erase mistakes or represent my changing views — but can also remain stagnant and unedited as I move on to thinking more actively about other things — whether unrelated, or specific related subtopics — and my views change but I haven't had time to go back and edit them.
+              - paragraph [ref=e150]:
+                - text: Thus, if you want to get a more complete and up to date understanding of my views on a topic, look at a whole
+                - strong [ref=e151]: thought page
+                - text: ", not just an individual thought: like any brain, my public second brain is a constantly changing, evolving web of beliefs which is moved forward precisely by the tensions between various parts of it, forcing it to move in one direction or another."
+      - generic [ref=e152]:
+        - heading "Recent Updates" [level=2] [ref=e153]
+        - list [ref=e154]:
+          - listitem [ref=e155]:
+            - link "Accelerationist manifesto for surviving becoming part of the permanent underclass" [ref=e156] [cursor=pointer]:
+              - /url: /articles/manifesto-for-survival.html
+            - text: The future is dark and terrifying. It is also exhilarating. Learn to see both. Prepare to be part of the permanent underclass. Fly light, but hunker down. This is how I've approached surviving. This is what an accelerationist praxis looks like. I'm a trans woman working odd technical contract jobs for friends for 200/mo, could dial it back up to 10k in savings because I've been careful and took my own advice to drain economic resources dry before they disappear, then carefully parcel out the res...
+          - listitem [ref=e157]:
+            - link "Building software engineering knowledge in the age of LLMs" [ref=e158] [cursor=pointer]:
+              - /url: /articles/software-eng-LLM.html
+            - text: Recently, I got $100 to spend on books. The first two books I got were A Philosophy of Software Design, and Designing Data-Intensive Applications, because I asked myself, out of all the technical and software engineering related books that I might get, given agentic coding works quite well now, what are the most high impact ones? And it seemed pretty clear to me that they would have to do with the sort of evergreen, software engineering and architecture concepts that you still need a human to de...
+          - listitem [ref=e159]:
+            - link "Why people suck at using LLMs" [ref=e160] [cursor=pointer]:
+              - /url: /articles/why-people-suck-at-LLMs.html
+            - text: "Note: This is an off-the-cuff dump of thoughts. I was talking to my dad (software engineer with 30 years of experience, currently working on a startup that encourages LLM use. Big fan of LLMs) about this last night and I think there's like sort of three reasons that people tend to have bad experiences with LLMs, usually one or more of them. They tend to only be able to even conceptualize what the heck they're even trying to do in the process of banging out the low level code to do it, and even t..."
+          - listitem [ref=e161]:
+            - link "Who uses LLMs?" [ref=e162] [cursor=pointer]:
+              - /url: /articles/who-uses-llms.html
+            - text: There's this common argument that only those who are bad at coding, or don't care about the craft of it, use AI to code. I think this is pretty clearly false. Let's look at a list, shall we? More iffy ones:This refutes a few arguments that I see a lot of people make, especially in places like lobste. rs:The point isn't to say that you have to use AI, or that it has no downsides or risks, or no reasons to be skeptical, but more to say that at this point it's just not sane or feasible to claim tha...
+          - listitem [ref=e163]:
+            - link "This is a new heading" [ref=e164] [cursor=pointer]:
+              - /url: /foo.html
+            - text: Foo! osascript -e 'display notification "Lorem ipsum dolor sit amet" with title "Title"' This is a paragraphThis is another oneThis is still a third
+      - generic [ref=e165]:
+        - heading "Tags" [level=2] [ref=e166]
+        - list [ref=e167]:
+          - listitem [ref=e168]:
+            - link "accelerationism" [ref=e169] [cursor=pointer]:
+              - /url: tag-accelerationism.html
+            - text: (24 files)
+          - listitem [ref=e170]:
+            - link "ai" [ref=e171] [cursor=pointer]:
+              - /url: tag-ai.html
+            - text: (21 files)
+          - listitem [ref=e172]:
+            - link "anarchism" [ref=e173] [cursor=pointer]:
+              - /url: tag-anarchism.html
+            - text: (33 files)
+          - listitem [ref=e174]:
+            - link "art" [ref=e175] [cursor=pointer]:
+              - /url: tag-art.html
+            - text: (4 files)
+          - listitem [ref=e176]:
+            - link "atheism" [ref=e177] [cursor=pointer]:
+              - /url: tag-atheism.html
+            - text: (3 files)
+          - listitem [ref=e178]:
+            - link "emacs" [ref=e179] [cursor=pointer]:
+              - /url: tag-emacs.html
+            - text: (20 files)
+          - listitem [ref=e180]:
+            - link "individualism" [ref=e181] [cursor=pointer]:
+              - /url: tag-individualism.html
+            - text: (5 files)
+          - listitem [ref=e182]:
+            - link "inputdevices" [ref=e183] [cursor=pointer]:
+              - /url: tag-inputdevices.html
+            - text: (9 files)
+          - listitem [ref=e184]:
+            - link "life" [ref=e185] [cursor=pointer]:
+              - /url: tag-life.html
+            - text: (7 files)
+          - listitem [ref=e186]:
+            - link "medical" [ref=e187] [cursor=pointer]:
+              - /url: tag-medical.html
+            - text: (1 files)
+          - listitem [ref=e188]:
+            - link "personal" [ref=e189] [cursor=pointer]:
+              - /url: tag-personal.html
+            - text: (3 files)
+          - listitem [ref=e190]:
+            - link "philosophy" [ref=e191] [cursor=pointer]:
+              - /url: tag-philosophy.html
+            - text: (58 files)
+          - listitem [ref=e192]:
+            - link "programming" [ref=e193] [cursor=pointer]:
+              - /url: tag-programming.html
+            - text: (33 files)
+          - listitem [ref=e194]:
+            - link "software" [ref=e195] [cursor=pointer]:
+              - /url: tag-software.html
+            - text: (2 files)
+          - listitem [ref=e196]:
+            - link "writing" [ref=e197] [cursor=pointer]:
+              - /url: tag-writing.html
+            - text: (5 files)
+  - contentinfo [ref=e198]:
+    - paragraph [ref=e199]:
+      - link "This work" [ref=e200] [cursor=pointer]:
+        - /url: https://neonvagabond.xyz/index.html
+      - text: by Novatorine is licensed under
+      - link "0BSD" [ref=e201] [cursor=pointer]:
+        - /url: https://opensource.org/licenses/0BSD
+      - text: ; you can contact Novatorine for inquiries.

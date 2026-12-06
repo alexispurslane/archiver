@@ -1,0 +1,454 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - navigation [ref=e5]:
+      - link "PostgreSQL Elephant Logo" [ref=e6] [cursor=pointer]:
+        - /url: /
+        - img "PostgreSQL Elephant Logo" [ref=e7]
+      - generic [ref=e8]:
+        - list [ref=e9]:
+          - listitem [ref=e10]:
+            - link "Home" [ref=e11] [cursor=pointer]:
+              - /url: /
+          - listitem [ref=e12]:
+            - link "About" [ref=e13] [cursor=pointer]:
+              - /url: /about/
+          - listitem [ref=e14]:
+            - link "Download" [ref=e15] [cursor=pointer]:
+              - /url: /download/
+          - listitem [ref=e16]:
+            - link "Documentation" [ref=e17] [cursor=pointer]:
+              - /url: /docs/
+          - listitem [ref=e18]:
+            - link "Community" [ref=e19] [cursor=pointer]:
+              - /url: /community/
+          - listitem [ref=e20]:
+            - link "Developers" [ref=e21] [cursor=pointer]:
+              - /url: /developer/
+          - listitem [ref=e22]:
+            - link "Support" [ref=e23] [cursor=pointer]:
+              - /url: /support/
+          - listitem [ref=e24]:
+            - link "Donate" [ref=e25] [cursor=pointer]:
+              - /url: /about/donate/
+          - listitem [ref=e26]:
+            - link "Your account" [ref=e27] [cursor=pointer]:
+              - /url: /account/
+        - search [ref=e28]:
+          - button "" [ref=e31] [cursor=pointer]:
+            - generic [ref=e32]: 
+        - button "" [ref=e34] [cursor=pointer]:
+          - generic [ref=e35]: 
+    - generic [ref=e37]:
+      - text: "February 26, 2026:"
+      - link "PostgreSQL 18.3, 17.9, 16.13, 15.17, and 14.22 Released!" [ref=e38] [cursor=pointer]:
+        - /url: /about/news/postgresql-183-179-1613-1517-and-1422-released-3246/
+  - generic [ref=e40]:
+    - 'heading "PostgreSQL: The World''s Most Advanced Open Source Relational Database" [level=1] [ref=e41]'
+    - generic [ref=e43]:
+      - button "Download" [ref=e44] [cursor=pointer]:
+        - text: Download
+        - generic [ref=e45]: 
+      - button "New to PostgreSQL?" [ref=e46] [cursor=pointer]
+  - generic [ref=e47]:
+    - generic [ref=e48]:
+      - generic [ref=e49]:
+        - img "PostgreSQL Elephant Logo" [ref=e50]
+        - heading "New to PostgreSQL?" [level=2] [ref=e51]
+        - generic [ref=e52]:
+          - paragraph [ref=e53]: PostgreSQL is a powerful, open source object-relational database system with over 35 years of active development that has earned it a strong reputation for reliability, feature robustness, and performance.
+          - paragraph [ref=e54]:
+            - text: There is a wealth of information to be found describing how to
+            - link "install" [ref=e55] [cursor=pointer]:
+              - /url: /download/
+            - text: and
+            - link "use" [ref=e56] [cursor=pointer]:
+              - /url: /docs/
+            - text: PostgreSQL through the
+            - link "official documentation" [ref=e57] [cursor=pointer]:
+              - /url: /docs/
+            - text: . The
+            - link "open source community" [ref=e58] [cursor=pointer]:
+              - /url: /community/
+            - text: provides many helpful places to become familiar with PostgreSQL, discover how it works, and find career opportunities. Learn more on how to
+            - link "engage with the community" [ref=e59] [cursor=pointer]:
+              - /url: /community/
+            - text: .
+        - link "Learn More" [ref=e60] [cursor=pointer]:
+          - /url: /about/
+          - button "Learn More" [ref=e61]
+        - link "Feature Matrix" [ref=e62] [cursor=pointer]:
+          - /url: /about/featurematrix/
+          - button "Feature Matrix" [ref=e63]
+        - link "Governance" [ref=e64] [cursor=pointer]:
+          - /url: /about/governance/
+          - button "Governance" [ref=e65]
+      - generic [ref=e66]:
+        - generic [ref=e67]: 
+        - heading "Latest Releases" [level=2] [ref=e68]
+        - generic [ref=e69]:
+          - paragraph [ref=e70]:
+            - strong [ref=e71]:
+              - text: 2026-02-26 -
+              - link "PostgreSQL 18.3, 17.9, 16.13, 15.17, and 14.22 Released!" [ref=e72] [cursor=pointer]:
+                - /url: /about/news/postgresql-183-179-1613-1517-and-1422-released-3246/
+          - paragraph [ref=e73]:
+            - text: The PostgreSQL Global Development Group has
+            - link "released an update" [ref=e74] [cursor=pointer]:
+              - /url: /download/
+            - text: to all supported versions of PostgreSQL, including 18.3, 17.9, 16.13, 15.17, and 14.22. This is an out-of-cycle release that fixes
+            - link "several regressions" [ref=e75] [cursor=pointer]:
+              - /url: /about/news/out-of-cycle-release-scheduled-for-february-26-2026-3241/
+            - text: reported after the last update release.
+          - paragraph [ref=e76]:
+            - text: For the more information about this release, please review the
+            - link "release notes" [ref=e77] [cursor=pointer]:
+              - /url: /docs/release/
+            - text: . You can download PostgreSQL from the
+            - link "download" [ref=e78] [cursor=pointer]:
+              - /url: /download/
+            - text: page.
+          - paragraph [ref=e79]:
+            - text: For more information on PostgreSQL 18, the latest major version of PostgreSQL, please see the
+            - link:
+              - /url: /about/press/
+            - text: full press release and
+            - link "translations of the release announcement" [ref=e80] [cursor=pointer]:
+              - /url: /about/press/
+            - text: in the
+            - link "press kit" [ref=e81] [cursor=pointer]:
+              - /url: /about/press/
+            - text: .
+          - list [ref=e82]:
+            - listitem [ref=e83]:
+              - strong [ref=e84]: "18.3"
+              - text: · 2026-02-26 ·
+              - link "Notes" [ref=e85] [cursor=pointer]:
+                - /url: /docs/18/release-18-3.html
+            - listitem [ref=e86]:
+              - strong [ref=e87]: "17.9"
+              - text: · 2026-02-26 ·
+              - link "Notes" [ref=e88] [cursor=pointer]:
+                - /url: /docs/17/release-17-9.html
+            - listitem [ref=e89]:
+              - strong [ref=e90]: "16.13"
+              - text: · 2026-02-26 ·
+              - link "Notes" [ref=e91] [cursor=pointer]:
+                - /url: /docs/16/release-16-13.html
+            - listitem [ref=e92]:
+              - strong [ref=e93]: "15.17"
+              - text: · 2026-02-26 ·
+              - link "Notes" [ref=e94] [cursor=pointer]:
+                - /url: /docs/15/release-15-17.html
+            - listitem [ref=e95]:
+              - strong [ref=e96]: "14.22"
+              - text: · 2026-02-26 ·
+              - link "Notes" [ref=e97] [cursor=pointer]:
+                - /url: /docs/14/release-14-22.html
+        - link "Download" [ref=e98] [cursor=pointer]:
+          - /url: /download/
+          - button "Download" [ref=e99]
+        - link "Why Upgrade?" [ref=e100] [cursor=pointer]:
+          - /url: /support/versioning/
+          - button "Why Upgrade?" [ref=e101]
+        - link "Security" [ref=e102] [cursor=pointer]:
+          - /url: /support/security/
+          - button "Security" [ref=e103]
+    - generic [ref=e104]:
+      - generic [ref=e105]:
+        - generic [ref=e106]: 
+        - heading "Upcoming Events" [level=2] [ref=e107]
+        - generic [ref=e108]:
+          - list [ref=e109]:
+            - listitem [ref=e110]:
+              - img "PostgreSQL Community Event" [ref=e111]
+              - text: 2026-03-05 – 2026-03-06 ·
+              - link "PostgreSQL@SCaLE23x" [ref=e112] [cursor=pointer]:
+                - /url: /about/event/postgresqlscale23x-2565/
+            - listitem [ref=e113]:
+              - text: 2026-03-10 ·
+              - link "FOSSASIA PGDay 2026" [ref=e114] [cursor=pointer]:
+                - /url: /about/event/fossasia-pgday-2026-2563/
+            - listitem [ref=e115]:
+              - img "PostgreSQL Community Event" [ref=e116]
+              - text: 2026-03-11 – 2026-03-13 ·
+              - link "PGConf India 2026" [ref=e117] [cursor=pointer]:
+                - /url: /about/event/pgconf-india-2026-2560/
+            - listitem [ref=e118]:
+              - img "PostgreSQL Community Event" [ref=e119]
+              - text: 2026-03-19 ·
+              - link "PG BootCamp Russia 2026" [ref=e120] [cursor=pointer]:
+                - /url: /about/event/pg-bootcamp-russia-2026-2579/
+            - listitem [ref=e121]:
+              - img "PostgreSQL Community Event" [ref=e122]
+              - text: 2026-03-24 ·
+              - link "Nordic PGDay 2026" [ref=e123] [cursor=pointer]:
+                - /url: /about/event/nordic-pgday-2026-2582/
+            - listitem [ref=e124]:
+              - img "PostgreSQL Community Event" [ref=e125]
+              - text: 2026-03-26 ·
+              - link "pgDay Paris 2026" [ref=e126] [cursor=pointer]:
+                - /url: /about/event/pgday-paris-2026-2562/
+            - listitem [ref=e127]:
+              - text: 2026-04-26 – 2026-04-28 ·
+              - 'link "HOW2026: PostgreSQL & IvorySQL Ecosystem Conference" [ref=e128] [cursor=pointer]':
+                - /url: /about/event/how2026-postgresql-ivorysql-ecosystem-conference-2575/
+          - paragraph [ref=e129]:
+            - img "PostgreSQL Community Event" [ref=e130]
+            - text: indicates that an event is recognised under the
+            - link "community event guidelines" [ref=e131] [cursor=pointer]:
+              - /url: /about/policies/conferences/
+            - text: and is directly helping the PostgreSQL community.
+        - link "Check Schedule" [ref=e132] [cursor=pointer]:
+          - /url: /about/events/
+          - button "Check Schedule" [ref=e133]
+        - link "Add Your Event" [ref=e134] [cursor=pointer]:
+          - /url: /account/events/new/
+          - button "Add Your Event" [ref=e135]
+      - generic [ref=e136]:
+        - generic [ref=e137]: 
+        - heading "Mailing Lists" [level=2] [ref=e138]
+        - generic [ref=e139]:
+          - paragraph [ref=e140]:
+            - text: The PostgreSQL
+            - link "mailing lists" [ref=e141] [cursor=pointer]:
+              - /url: https://lists.postgresql.org
+            - text: enable you to interact with active community participants on subjects related to the development of PostgreSQL, discovering how to use PostgreSQL, or learning about upcoming events and product releases.
+          - paragraph [ref=e142]:
+            - text: In order to manage your mailing list subscription, you need a
+            - link "PostgreSQL community account" [ref=e143] [cursor=pointer]:
+              - /url: /account/
+            - text: .
+            - link "Signing up" [ref=e144] [cursor=pointer]:
+              - /url: /account/
+            - text: is easy and gives you direct access to the
+            - link "global PostgreSQL community" [ref=e145] [cursor=pointer]:
+              - /url: /community/
+            - text: .
+        - link "Subscribe" [ref=e146] [cursor=pointer]:
+          - /url: https://lists.postgresql.org
+          - button "Subscribe" [ref=e147]
+        - link "View Archives" [ref=e148] [cursor=pointer]:
+          - /url: https://www.postgresql.org/list/
+          - button "View Archives" [ref=e149]
+  - generic [ref=e153]:
+    - heading "Learning Opportunities Ahead" [level=2] [ref=e154]
+    - paragraph [ref=e155]: Want to learn more about PostgreSQL and help build the community? Come to one of the many events, local user groups, & training sessions where you can meet experienced PostgreSQL users and enhance your database skills.
+    - link "Browse Events" [ref=e156] [cursor=pointer]:
+      - /url: /about/events/
+      - button "Browse Events" [ref=e157]
+    - link "Browse User Groups" [ref=e158] [cursor=pointer]:
+      - /url: /community/user-groups/
+      - button "Browse User Groups" [ref=e159]
+  - generic [ref=e161]:
+    - generic [ref=e162]:
+      - heading "Latest News" [level=2] [ref=e163]
+      - banner [ref=e164]:
+        - heading "PostgreSQL 18.3, 17.9, 16.13, 15.17, and 14.22 Released!" [level=3] [ref=e165]:
+          - link "PostgreSQL 18.3, 17.9, 16.13, 15.17, and 14.22 Released!" [ref=e166] [cursor=pointer]:
+            - /url: /about/news/postgresql-183-179-1613-1517-and-1422-released-3246/
+        - list [ref=e167]:
+          - listitem [ref=e168]:
+            - generic [ref=e169]: 
+            - text: 2026-02-26
+      - paragraph [ref=e170]:
+        - text: The PostgreSQL Global Development Group has
+        - link "released an update" [ref=e171] [cursor=pointer]:
+          - /url: /download/
+        - text: to all supported versions of PostgreSQL, including 18.3, 17.9, 16.13, 15.17, and 14.22. This is an out-of-cycle release that fixes
+        - link "several regressions" [ref=e172] [cursor=pointer]:
+          - /url: /about/news/out-of-cycle-release-scheduled-for-february-26-2026-3241/
+        - text: reported after the last update release. You can find details on the fixes in the
+        - link "release notes" [ref=e173] [cursor=pointer]:
+          - /url: /docs/release/
+        - text: .
+      - list [ref=e174]:
+        - listitem [ref=e175]:
+          - link "Release Announcement" [ref=e176] [cursor=pointer]:
+            - /url: /about/news/postgresql-183-179-1613-1517-and-1422-released-3246/
+        - listitem [ref=e177]:
+          - link "Release Notes" [ref=e178] [cursor=pointer]:
+            - /url: /docs/release/
+        - listitem [ref=e179]:
+          - link "PostgreSQL 18 Press Kit" [ref=e180] [cursor=pointer]:
+            - /url: /about/press/
+        - listitem [ref=e181]:
+          - link "Versioning Policy" [ref=e182] [cursor=pointer]:
+            - /url: /support/versioning/
+        - listitem [ref=e183]:
+          - link "Download" [ref=e184] [cursor=pointer]:
+            - /url: /download/
+      - link "Browse Archives" [ref=e185] [cursor=pointer]:
+        - /url: /about/newsarchive/
+        - button "Browse Archives" [ref=e186]
+      - link "Submit News" [ref=e187] [cursor=pointer]:
+        - /url: /account/news/new/
+        - button "Submit News" [ref=e188]
+    - list [ref=e191]:
+      - listitem [ref=e192]:
+        - heading "PostgresCompare 1.1.104 Released" [level=3] [ref=e193]:
+          - link "PostgresCompare 1.1.104 Released" [ref=e194] [cursor=pointer]:
+            - /url: /about/news/postgrescompare-11104-released-3243/
+        - list [ref=e195]:
+          - listitem [ref=e196]:
+            - generic [ref=e197]: 
+            - text: 2026-02-26 by PostgresCompare
+      - listitem [ref=e198]:
+        - heading "PostgreSQL 18.3, 17.9, 16.13, 15.17, and 14.22 Released!" [level=3] [ref=e199]:
+          - link "PostgreSQL 18.3, 17.9, 16.13, 15.17, and 14.22 Released!" [ref=e200] [cursor=pointer]:
+            - /url: /about/news/postgresql-183-179-1613-1517-and-1422-released-3246/
+        - list [ref=e201]:
+          - listitem [ref=e202]:
+            - generic [ref=e203]: 
+            - text: 2026-02-26 by PostgreSQL Global Development Group
+      - listitem [ref=e204]:
+        - heading "pgvector 0.8.2 Released" [level=3] [ref=e205]:
+          - link "pgvector 0.8.2 Released" [ref=e206] [cursor=pointer]:
+            - /url: /about/news/pgvector-082-released-3245/
+        - list [ref=e207]:
+          - listitem [ref=e208]:
+            - generic [ref=e209]: 
+            - text: 2026-02-26 by pgvector
+      - listitem [ref=e210]:
+        - heading "Pgpool-II 4.7.1, 4.6.6, 4.5.11, 4.4.16 and 4.3.19 are now officially released." [level=3] [ref=e211]:
+          - link "Pgpool-II 4.7.1, 4.6.6, 4.5.11, 4.4.16 and 4.3.19 are now officially released." [ref=e212] [cursor=pointer]:
+            - /url: /about/news/pgpool-ii-471-466-4511-4416-and-4319-are-now-officially-released-3247/
+        - list [ref=e213]:
+          - listitem [ref=e214]:
+            - generic [ref=e215]: 
+            - text: 2026-02-26 by Pgpool Global Development Group
+      - listitem [ref=e216]:
+        - heading "credcheck v4.6 has been released" [level=3] [ref=e217]:
+          - link "credcheck v4.6 has been released" [ref=e218] [cursor=pointer]:
+            - /url: /about/news/credcheck-v46-has-been-released-3244/
+        - list [ref=e219]:
+          - listitem [ref=e220]:
+            - generic [ref=e221]: 
+            - text: 2026-02-25 by HexaCluster
+  - generic [ref=e222]:
+    - generic [ref=e224]:
+      - heading "PLANET POSTGRESQL" [level=2] [ref=e225]:
+        - generic [ref=e226]: PLANET POSTGRESQL
+      - generic [ref=e228]: 
+    - generic [ref=e229]:
+      - generic [ref=e231]:
+        - heading "Open Source, Open Nerves" [level=3] [ref=e232]:
+          - link "Open Source, Open Nerves" [ref=e233] [cursor=pointer]:
+            - /url: https://postgr.es/p/7ua
+        - list [ref=e234]:
+          - listitem [ref=e235]:
+            - generic [ref=e236]: 
+            - text: Vibhor Kumar
+          - listitem [ref=e237]:
+            - generic [ref=e238]: 
+            - text: 2026-02-27
+      - generic [ref=e240]:
+        - 'heading "PostgreSQL Statistics: Why queries run slow" [level=3] [ref=e241]':
+          - 'link "PostgreSQL Statistics: Why queries run slow" [ref=e242] [cursor=pointer]':
+            - /url: https://postgr.es/p/7u9
+        - list [ref=e243]:
+          - listitem [ref=e244]:
+            - generic [ref=e245]: 
+            - text: Radim Marek
+          - listitem [ref=e246]:
+            - generic [ref=e247]: 
+            - text: 2026-02-26
+      - generic [ref=e249]:
+        - heading "A reponsible role for AI in Open Source projects?" [level=3] [ref=e250]:
+          - link "A reponsible role for AI in Open Source projects?" [ref=e251] [cursor=pointer]:
+            - /url: https://postgr.es/p/7u8
+        - list [ref=e252]:
+          - listitem [ref=e253]:
+            - generic [ref=e254]: 
+            - text: Alastair Turner
+          - listitem [ref=e255]:
+            - generic [ref=e256]: 
+            - text: 2026-02-26
+      - generic [ref=e258]:
+        - heading "A reponsible role for AI in Open Source projects?" [level=3] [ref=e259]:
+          - link "A reponsible role for AI in Open Source projects?" [ref=e260] [cursor=pointer]:
+            - /url: https://postgr.es/p/7u5
+        - list [ref=e261]:
+          - listitem [ref=e262]:
+            - generic [ref=e263]: 
+            - text: Alastair Turner
+          - listitem [ref=e264]:
+            - generic [ref=e265]: 
+            - text: 2026-02-26
+      - generic [ref=e267]:
+        - heading "The real cost of random I/O" [level=3] [ref=e268]:
+          - link "The real cost of random I/O" [ref=e269] [cursor=pointer]:
+            - /url: https://postgr.es/p/7u4
+        - list [ref=e270]:
+          - listitem [ref=e271]:
+            - generic [ref=e272]: 
+            - text: Tomas Vondra
+          - listitem [ref=e273]:
+            - generic [ref=e274]: 
+            - text: 2026-02-26
+      - generic [ref=e276]:
+        - 'heading "Postgres JSONB Columns and TOAST: A Performance Guide" [level=3] [ref=e277]':
+          - 'link "Postgres JSONB Columns and TOAST: A Performance Guide" [ref=e278] [cursor=pointer]':
+            - /url: https://postgr.es/p/7u3
+        - list [ref=e279]:
+          - listitem [ref=e280]:
+            - generic [ref=e281]: 
+            - text: Paul Ramsey
+          - listitem [ref=e282]:
+            - generic [ref=e283]: 
+            - text: 2026-02-25
+      - generic [ref=e285]:
+        - 'heading "February Meetup: slides and recording are available!" [level=3] [ref=e286]':
+          - 'link "February Meetup: slides and recording are available!" [ref=e287] [cursor=pointer]':
+            - /url: https://postgr.es/p/7u1
+        - list [ref=e288]:
+          - listitem [ref=e289]:
+            - generic [ref=e290]: 
+            - text: Henrietta Dombrovskaya
+          - listitem [ref=e291]:
+            - generic [ref=e292]: 
+            - text: 2026-02-25
+      - generic [ref=e294]:
+        - 'heading "PostgreSQL coffee break: version upgrade related reindexing - reasons" [level=3] [ref=e295]':
+          - 'link "PostgreSQL coffee break: version upgrade related reindexing - reasons" [ref=e296] [cursor=pointer]':
+            - /url: https://postgr.es/p/7u0
+        - list [ref=e297]:
+          - listitem [ref=e298]:
+            - generic [ref=e299]: 
+            - text: Alastair Turner
+          - listitem [ref=e300]:
+            - generic [ref=e301]: 
+            - text: 2026-02-25
+      - generic [ref=e303]:
+        - 'heading "Semantic Caching in PostgreSQL: A Hands-On Guide to pg_semantic_cache" [level=3] [ref=e304]':
+          - 'link "Semantic Caching in PostgreSQL: A Hands-On Guide to pg_semantic_cache" [ref=e305] [cursor=pointer]':
+            - /url: https://postgr.es/p/7u2
+        - list [ref=e306]:
+          - listitem [ref=e307]:
+            - generic [ref=e308]: 
+            - text: Muhammad Aqeel
+          - listitem [ref=e309]:
+            - generic [ref=e310]: 
+            - text: 2026-02-25
+    - link "Browse Archives" [ref=e313] [cursor=pointer]:
+      - /url: https://planet.postgresql.org
+      - button "Browse Archives" [ref=e314]
+  - generic [ref=e317]:
+    - heading "Seeing unexpected behavior?" [level=2] [ref=e318]
+    - paragraph [ref=e319]: The PostgreSQL community takes pride in releasing software that reliably stores your data. If you believe you've discovered a bug, please click the button below and follow the instructions on how to submit a bug.
+    - link "Submit a Bug" [ref=e320] [cursor=pointer]:
+      - /url: /account/submitbug/
+      - button "Submit a Bug" [ref=e321]
+  - contentinfo [ref=e323]:
+    - generic [ref=e324]:
+      - link "Policies" [ref=e325] [cursor=pointer]:
+        - /url: /about/policies/
+      - text: "|"
+      - link "Code of Conduct" [ref=e326] [cursor=pointer]:
+        - /url: /about/policies/coc/
+      - text: "|"
+      - link "About PostgreSQL" [ref=e327] [cursor=pointer]:
+        - /url: /about/
+      - text: "|"
+      - link "Contact" [ref=e328] [cursor=pointer]:
+        - /url: /about/contact/
+      - paragraph [ref=e329]: Copyright © 1996-2026 The PostgreSQL Global Development Group
